@@ -7,44 +7,47 @@
   <title>Mane Delivery | Send a parcel — Akwa Ibom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header delivery-header">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+  <header class="site-header">
+    <div class="container site-header-inner">
       <a class="brand" href="../index.html">
-        <span class="brand-text">Mane Delivery<span class="brand-tagline">On-demand delivery</span></span>
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Mane Delivery</span>
+          <span class="brand-sub">On-demand delivery</span>
+        </div>
       </a>
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Send</a>
         <a href="track.html">Track</a>
-        <a class="btn btn-ghost btn-small" href="rider.html">Rider app</a>
-        <a class="btn btn-primary btn-small" href="../index.html">Mane Logistics</a>
+        <a href="rider.html">Rider app</a>
       </nav>
-      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+      <div class="nav-cta">
+        <a href="../index.html" class="btn btn-outline btn-sm">← Mane Group</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('site-nav').classList.toggle('open')">☰</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="relative py-10 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
-      <img src="https://images.unsplash.com/photo-1578575437130-527eed348bab?w=1920&q=80" alt="Mane Delivery — send parcels and goods" class="absolute inset-0 w-full h-full object-cover opacity-25" />
-      <div class="relative max-w-3xl mx-auto text-center z-10">
-        <p class="eyebrow text-[var(--mane-red)] mb-2">Mane Delivery</p>
-        <h1 class="font-display text-3xl sm:text-4xl font-bold">Send a parcel</h1>
-        <p class="text-neutral-400 mt-4">Describe what you’re sending and we’ll suggest the best transport. Enter locations, get a price, and request a rider.</p>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow mb-2">Mane Delivery</p>
+        <h1 class="font-display">Send a parcel</h1>
+        <p class="text-muted">Describe what you're sending and we'll suggest the best transport. Enter locations, get a price, and request a rider.</p>
       </div>
     </section>
 
-    <section class="py-10 px-4">
-      <div class="max-w-2xl mx-auto">
-        <form id="delivery-form" class="space-y-6" action="track.html" method="get">
+    <section class="section">
+      <div class="container form-narrow">
+        <form id="delivery-form" class="form-stack" action="track.html" method="get">
           <div class="card">
-            <h2 class="font-display font-bold text-lg mb-4">Pickup & delivery</h2>
+            <h2 class="font-display mb-4" style="font-size:1.1rem">Pickup & delivery</h2>
             <div class="form-group">
               <label for="pickup">Pickup location</label>
               <input type="text" id="pickup" name="pickup" required placeholder="e.g. Uyo, Eket" />
@@ -53,11 +56,15 @@
               <label for="delivery">Delivery location</label>
               <input type="text" id="delivery" name="delivery" required placeholder="e.g. Ikot Ekpene, Oron" />
             </div>
+            <div class="form-group">
+              <label for="recipient-phone">Recipient's phone number (for delivery OTP)</label>
+              <input type="tel" id="recipient-phone" name="recipient_phone" placeholder="e.g. 08031234567" required />
+            </div>
           </div>
 
           <div class="card">
-            <h2 class="font-display font-bold text-lg mb-4">Describe your parcel</h2>
-            <p class="text-[var(--mane-gray)] text-sm mb-4">Tell us what you’re sending and we’ll suggest the best means of transport.</p>
+            <h2 class="font-display mb-4" style="font-size:1.1rem">Describe your parcel</h2>
+            <p class="text-muted mb-4" style="font-size:0.9rem">Tell us what you're sending and we'll suggest the best means of transport.</p>
             <div class="form-group">
               <label for="parcel-type">What are you sending?</label>
               <select id="parcel-type" name="parcel_type">
@@ -73,7 +80,7 @@
                 <option value="other">Other</option>
               </select>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4">
+            <div class="grid-2">
               <div class="form-group">
                 <label for="parcel-size">Size</label>
                 <select id="parcel-size" name="parcel_size">
@@ -93,7 +100,7 @@
                 </select>
               </div>
             </div>
-            <div class="grid sm:grid-cols-2 gap-4">
+            <div class="grid-2">
               <div class="form-group">
                 <label for="parcel-quantity">Number of items</label>
                 <select id="parcel-quantity" name="parcel_quantity">
@@ -111,145 +118,242 @@
                 </select>
               </div>
             </div>
-            <div class="mt-4 p-4 rounded-lg bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30 hidden" id="suggestion-box">
-              <p class="text-sm font-display font-bold text-[var(--mane-red)] mb-1">Suggested transport</p>
-              <p class="text-sm text-[var(--mane-gray)]" id="suggestion-text">We suggest <strong id="suggestion-mode">Bike</strong> for this parcel — fast and cost-effective.</p>
-              <button type="button" class="btn btn-primary btn-small mt-2" id="apply-suggestion">Use this option</button>
+            <div class="mt-4 price-display hidden" id="suggestion-box">
+              <p class="eyebrow mb-1">Suggested transport</p>
+              <p class="text-muted" style="font-size:0.9rem" id="suggestion-text">We suggest <strong id="suggestion-mode">Bike</strong> for this parcel — fast and cost-effective.</p>
+              <button type="button" class="btn btn-primary btn-sm mt-3" id="apply-suggestion">Use this option</button>
             </div>
           </div>
 
           <div class="card">
-            <h2 class="font-display font-bold text-lg mb-4">Delivery type</h2>
-            <p class="text-[var(--mane-gray)] text-sm mb-4">Choose bike, car, or van. You can use our suggestion above or select manually.</p>
-            <div class="grid sm:grid-cols-3 gap-4" role="group" aria-labelledby="delivery-type-label">
+            <h2 class="font-display mb-4" style="font-size:1.1rem">Delivery type</h2>
+            <p class="text-muted mb-4" style="font-size:0.9rem">Choose bike, car, or van. You can use our suggestion above or select manually.</p>
+            <div class="choice-card-grid choice-card-grid-3" role="group" aria-labelledby="delivery-type-label">
               <span id="delivery-type-label" class="sr-only">Choose delivery type</span>
-              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center delivery-type-option" data-value="bike">
-                <input type="radio" name="delivery_type" value="bike" class="sr-only" checked />
-                <span class="text-2xl block mb-2">🏍️</span>
-                <span class="font-display font-bold block">Bike</span>
-                <span class="text-sm text-[var(--mane-gray)]">Fast, small parcels</span>
+              <label class="choice-card text-center delivery-type-option" data-value="bike">
+                <input type="radio" name="delivery_type" value="bike" checked />
+                <span style="font-size:2rem;display:block;margin-bottom:0.5rem">🏍️</span>
+                <span class="font-display" style="font-weight:700;display:block">Bike</span>
+                <span class="text-muted" style="font-size:0.85rem">Fast, small parcels</span>
               </label>
-              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center delivery-type-option" data-value="car">
-                <input type="radio" name="delivery_type" value="car" class="sr-only" />
-                <span class="text-2xl block mb-2">🚗</span>
-                <span class="font-display font-bold block">Car</span>
-                <span class="text-sm text-[var(--mane-gray)]">Medium loads</span>
+              <label class="choice-card text-center delivery-type-option" data-value="car">
+                <input type="radio" name="delivery_type" value="car" />
+                <span style="font-size:2rem;display:block;margin-bottom:0.5rem">🚗</span>
+                <span class="font-display" style="font-weight:700;display:block">Car</span>
+                <span class="text-muted" style="font-size:0.85rem">Medium loads</span>
               </label>
-              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center delivery-type-option" data-value="van">
-                <input type="radio" name="delivery_type" value="van" class="sr-only" />
-                <span class="text-2xl block mb-2">🚐</span>
-                <span class="font-display font-bold block">Van</span>
-                <span class="text-sm text-[var(--mane-gray)]">Large parcels</span>
+              <label class="choice-card text-center delivery-type-option" data-value="van">
+                <input type="radio" name="delivery_type" value="van" />
+                <span style="font-size:2rem;display:block;margin-bottom:0.5rem">🚐</span>
+                <span class="font-display" style="font-weight:700;display:block">Van</span>
+                <span class="text-muted" style="font-size:0.85rem">Large parcels</span>
               </label>
             </div>
           </div>
 
-          <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30">
-            <p class="font-display font-bold mb-2">Estimated price</p>
-            <p class="text-2xl font-bold" id="estimated-price">₦2,500</p>
-            <p class="text-sm text-[var(--mane-gray)] mt-1">Final price may vary by distance and vehicle.</p>
+          <div class="price-display card">
+            <p class="font-display mb-2" style="font-weight:700">Estimated price</p>
+            <p class="price-amount" id="estimated-price">₦2,500</p>
+            <p class="text-muted mt-2" style="font-size:0.85rem">Final price may vary by distance and vehicle.</p>
             <input type="hidden" name="amount" id="amount-input" value="2500" />
           </div>
 
+          <div class="card mt-4">
+            <h3 class="font-display mb-1" style="font-size:1rem">How payment works</h3>
+            <p class="text-muted" style="font-size:0.82rem;margin-bottom:1rem">
+              Your money is held safely until delivery is confirmed — you never lose a kobo.
+            </p>
+            <div class="step-flow">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">You pay — funds held in escrow</div>
+                  <div class="step-desc">Money is locked, not released to rider yet</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Rider picks up + uploads photo proof</div>
+                  <div class="step-desc">GPS-stamped photo taken at pickup</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Recipient enters OTP to confirm</div>
+                  <div class="step-desc">A code sent to recipient's phone — rider must get it</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num complete">✓</div>
+                <div class="step-body">
+                  <div class="step-title" style="color:#2dd882">Funds released to rider</div>
+                  <div class="step-desc">Only after confirmed delivery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="card">
-            <h2 class="font-display font-bold text-lg mb-4">Your email (for payment)</h2>
+            <h2 class="font-display mb-4" style="font-size:1rem">Your email (for payment)</h2>
             <div class="form-group">
               <label for="email">Email</label>
               <input type="email" id="email" name="email" required placeholder="you@example.com" />
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-4">
+          <div class="card">
+            <h3 class="font-display mb-4" style="font-size:1rem">Choose payment method</h3>
+            <div class="pay-method-grid" id="pay-method-grid">
+              <div class="pay-method selected" data-method="card" onclick="selectPayMethod(this)">
+                <div class="pay-method-icon">💳</div>
+                <div class="pay-method-name">Card</div>
+              </div>
+              <div class="pay-method" data-method="transfer" onclick="selectPayMethod(this)">
+                <div class="pay-method-icon">🏦</div>
+                <div class="pay-method-name">Transfer</div>
+              </div>
+              <div class="pay-method" data-method="ussd" onclick="selectPayMethod(this)">
+                <div class="pay-method-icon">📱</div>
+                <div class="pay-method-name">USSD</div>
+              </div>
+              <div class="pay-method" data-method="wallet" onclick="selectPayMethod(this)">
+                <div class="pay-method-icon">👛</div>
+                <div class="pay-method-name">Wallet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-wrap">
             <button type="submit" class="btn btn-primary">Request a rider</button>
             <a href="../index.html" class="btn btn-ghost">Back to Mane Group</a>
           </div>
         </form>
-      </div>
-    </section>
-
-    <section class="py-8 px-4 bg-neutral-50 text-center">
-      <div class="max-w-2xl mx-auto">
-        <p class="text-[var(--mane-gray)]">Available in Akwa Ibom only — Uyo, Eket, Ikot Ekpene, Oron, and across the state.</p>
+        <p class="text-muted text-center mt-6" style="font-size:0.9rem">Available in Akwa Ibom only — Uyo, Eket, Ikot Ekpene, Oron, and across the state.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <p class="text-sm text-neutral-500">© Mane Group · Mane Delivery. Available in Akwa Ibom.</p>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr repeat(2,auto);gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem">
+        <div>
+          <div class="footer-brand">Mane Group</div>
+          <p style="font-size:0.82rem;color:#666;margin-top:0.4rem;max-width:220px">
+            Premium mobility and logistics across Nigeria. Trusted by thousands.
+          </p>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
+            <span class="trust-chip">🔒 Escrow protected</span>
+            <span class="trust-chip">✓ Verified drivers</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Logistics</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="../services.html">Services</a>
+            <a href="../book-car.html">Book a Car</a>
+            <a href="../register-car.html">List Your Car</a>
+            <a href="../fleet-owner.html">Fleet Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Delivery</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="index.html">Send a Parcel</a>
+            <a href="track.html">Track Delivery</a>
+            <a href="rider.html">Rider App</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #222;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <p style="font-size:0.78rem;color:#444">© 2025 Mane Group. Available across major cities in Nigeria.</p>
+        <p style="font-size:0.78rem;color:#444">Payments secured by Paystack · All drivers verified</p>
+      </div>
     </div>
   </footer>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
-      const nav = document.querySelector('.site-header nav');
-      nav?.classList.toggle('hidden');
-      nav?.classList.toggle('flex');
-    });
-    var rates = { bike: 2500, car: 4500, van: 7500 };
-    var modeLabels = { bike: 'Bike', car: 'Car', van: 'Van' };
-    var modeReasons = {
-      bike: 'fast and cost-effective for small parcels.',
-      car: 'suitable for medium loads and fragile items.',
-      van: 'best for large, heavy, or multiple items.'
-    };
-    function updatePrice() {
-      var type = document.querySelector('input[name="delivery_type"]:checked')?.value || 'bike';
-      var amt = rates[type] || 2500;
-      var el = document.getElementById('estimated-price');
-      if (el) el.textContent = '₦' + amt.toLocaleString();
-      var amountInput = document.getElementById('amount-input');
-      if (amountInput) amountInput.value = amt;
-    }
-    document.querySelectorAll('input[name="delivery_type"]').forEach(function(i) {
-      i.addEventListener('change', updatePrice);
-    });
-
-    function suggestTransport() {
-      var type = document.getElementById('parcel-type').value;
-      var size = document.getElementById('parcel-size').value;
-      var weight = document.getElementById('parcel-weight').value;
-      var quantity = document.getElementById('parcel-quantity').value;
-      var fragile = document.getElementById('parcel-fragile').value;
-      var box = document.getElementById('suggestion-box');
-      var textEl = document.getElementById('suggestion-text');
-      var modeEl = document.getElementById('suggestion-mode');
-      if (!type && !size && !weight && !quantity) {
-        box.classList.add('hidden');
-        return;
-      }
-      var suggested = 'bike';
-      if (size === 'large' || weight === 'heavy' || quantity === '4plus' ||
-          type === 'furniture' || type === 'appliances' || type === 'multiple-boxes') {
-        suggested = 'van';
-      } else if (size === 'medium' || weight === 'medium' || quantity === '2-3' ||
-          fragile === 'yes' || type === 'electronics' || type === 'food') {
-        suggested = 'car';
-      }
-      modeEl.textContent = modeLabels[suggested];
-      textEl.innerHTML = 'We suggest <strong>' + modeLabels[suggested] + '</strong> for this parcel — ' + modeReasons[suggested];
-      box.classList.remove('hidden');
-      box.dataset.suggested = suggested;
-    }
-
-    function applySuggestion() {
-      var box = document.getElementById('suggestion-box');
-      var suggested = box.dataset.suggested || 'bike';
-      var radio = document.querySelector('input[name="delivery_type"][value="' + suggested + '"]');
-      if (radio) {
-        radio.checked = true;
-        updatePrice();
-      }
-    }
-
-    ['parcel-type', 'parcel-size', 'parcel-weight', 'parcel-quantity', 'parcel-fragile'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener('change', suggestTransport);
-    });
-    document.getElementById('apply-suggestion').addEventListener('click', applySuggestion);
-
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+var rates = { bike: 2500, car: 4500, van: 7500 };
+var modeLabels = { bike: 'Bike', car: 'Car', van: 'Van' };
+var modeReasons = {
+  bike: 'fast and cost-effective for small parcels.',
+  car: 'suitable for medium loads and fragile items.',
+  van: 'best for large, heavy, or multiple items.'
+};
+function updatePrice() {
+  var type = document.querySelector('input[name="delivery_type"]:checked')?.value || 'bike';
+  var amt = rates[type] || 2500;
+  var el = document.getElementById('estimated-price');
+  if (el) el.textContent = '₦' + amt.toLocaleString();
+  var amountInput = document.getElementById('amount-input');
+  if (amountInput) amountInput.value = amt;
+}
+document.querySelectorAll('input[name="delivery_type"]').forEach(function(i) {
+  i.addEventListener('change', updatePrice);
+});
+function suggestTransport() {
+  var type = document.getElementById('parcel-type').value;
+  var size = document.getElementById('parcel-size').value;
+  var weight = document.getElementById('parcel-weight').value;
+  var quantity = document.getElementById('parcel-quantity').value;
+  var fragile = document.getElementById('parcel-fragile').value;
+  var box = document.getElementById('suggestion-box');
+  var textEl = document.getElementById('suggestion-text');
+  var modeEl = document.getElementById('suggestion-mode');
+  if (!type && !size && !weight && !quantity) {
+    box.classList.add('hidden');
+    return;
+  }
+  var suggested = 'bike';
+  if (size === 'large' || weight === 'heavy' || quantity === '4plus' ||
+      type === 'furniture' || type === 'appliances' || type === 'multiple-boxes') {
+    suggested = 'van';
+  } else if (size === 'medium' || weight === 'medium' || quantity === '2-3' ||
+      fragile === 'yes' || type === 'electronics' || type === 'food') {
+    suggested = 'car';
+  }
+  modeEl.textContent = modeLabels[suggested];
+  textEl.innerHTML = 'We suggest <strong>' + modeLabels[suggested] + '</strong> for this parcel — ' + modeReasons[suggested];
+  box.classList.remove('hidden');
+  box.dataset.suggested = suggested;
+}
+function applySuggestion() {
+  var box = document.getElementById('suggestion-box');
+  var suggested = box.dataset.suggested || 'bike';
+  var radio = document.querySelector('input[name="delivery_type"][value="' + suggested + '"]');
+  if (radio) {
+    radio.checked = true;
     updatePrice();
+  }
+}
+['parcel-type', 'parcel-size', 'parcel-weight', 'parcel-quantity', 'parcel-fragile'].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('change', suggestTransport);
+});
+document.getElementById('apply-suggestion').addEventListener('click', applySuggestion);
+updatePrice();
+document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+  document.getElementById('site-nav')?.classList.toggle('open');
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(16px)';
+  card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  observer.observe(card);
+});
   </script>
 </body>
 </html>

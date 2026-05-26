@@ -7,7 +7,7 @@
   <title>Your ride is on the way | Mane Logistics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 </head>
@@ -15,82 +15,82 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+    <div class="container site-header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Mane Group</span>
+          <span class="brand-sub">Mobility & Logistics</span>
+        </div>
       </a>
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="book-car.html">Book a Car</a>
-        <a href="register-car.html">Register Your Car</a>
-        <a class="btn btn-ghost btn-small" href="fleet-owner.html">Fleet Dashboard</a>
-        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+        <a href="register-car.html">List Your Car</a>
+        <a href="fleet-owner.html">Fleet</a>
       </nav>
-      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+      <div class="nav-cta">
+        <a href="delivery/" class="btn btn-primary btn-sm">Send a Parcel</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('site-nav').classList.toggle('open')">☰</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="relative py-8 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
-      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&q=80" alt="Your ride is on the way" class="absolute inset-0 w-full h-full object-cover opacity-20" />
-      <div class="relative max-w-4xl mx-auto z-10">
-        <p class="eyebrow text-[var(--mane-red)] mb-2">Booking confirmed</p>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold">Your car is on the way</h1>
-        <p class="text-neutral-400 mt-2">Track your driver in real time below.</p>
+    <section class="page-hero">
+      <div class="container page-hero-inner" style="text-align:left;max-width:100%">
+        <p class="eyebrow mb-2">Booking confirmed</p>
+        <h1 class="font-display">Your car is on the way</h1>
+        <p class="text-muted">Track your driver in real time below.</p>
       </div>
     </section>
 
-    <section class="py-8 px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid lg:grid-cols-3 gap-8">
-          <!-- Driver & car -->
-          <div class="lg:col-span-1 space-y-6">
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="grid-template-columns:1fr;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
             <div class="card">
-              <h2 class="font-display font-bold text-lg mb-4">Your driver</h2>
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center text-2xl font-display font-bold text-[var(--mane-red)]" id="driver-initial">A</div>
+              <h2 class="font-display mb-4" style="font-size:1.1rem">Your driver</h2>
+              <div style="display:flex;align-items:center;gap:1rem">
+                <div style="width:64px;height:64px;border-radius:50%;background:var(--red-subtle);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--red)" id="driver-initial">A</div>
                 <div>
-                  <p class="font-display font-bold" id="driver-name">Adebayo Okonkwo</p>
-                  <p class="text-sm text-[var(--mane-gray)]" id="driver-phone">0803 456 7890</p>
-                  <a href="tel:08034567890" class="btn btn-primary btn-small mt-2">Call driver</a>
+                  <p class="font-display" style="font-weight:700" id="driver-name">Adebayo Okonkwo</p>
+                  <p class="text-muted" style="font-size:0.85rem" id="driver-phone">0803 456 7890</p>
+                  <a href="tel:08034567890" class="btn btn-primary btn-sm mt-2">Call driver</a>
                 </div>
               </div>
             </div>
             <div class="card">
-              <h2 class="font-display font-bold text-lg mb-4">Car details</h2>
-              <p class="font-bold" id="car-details">Toyota Camry 2022</p>
-              <p class="text-sm text-[var(--mane-gray)]" id="plate-number">ABC 123 XY</p>
-              <p class="text-sm text-[var(--mane-gray)] mt-2" id="booking-duration">24 hours</p>
+              <h2 class="font-display mb-4" style="font-size:1.1rem">Car details</h2>
+              <p style="font-weight:600" id="car-details">Toyota Camry 2022</p>
+              <p class="text-muted" style="font-size:0.85rem" id="plate-number">ABC 123 XY</p>
+              <p class="text-muted mt-2" style="font-size:0.85rem" id="booking-duration">24 hours</p>
             </div>
-            <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30">
-              <p class="text-sm text-[var(--mane-gray)]">Estimated arrival</p>
-              <p class="font-display font-bold text-xl" id="eta">~8 min</p>
-            </div>
-          </div>
-          <!-- Map -->
-          <div class="lg:col-span-2">
-            <div class="card p-0 overflow-hidden">
-              <div id="map" class="min-h-[320px] w-full rounded-b-lg" aria-label="Live map showing driver and pickup location"></div>
+            <div class="price-display card">
+              <p class="text-muted" style="font-size:0.85rem">Estimated arrival</p>
+              <p class="font-display price-amount" style="font-size:1.5rem" id="eta">~8 min</p>
             </div>
           </div>
-          <!-- Payment -->
-          <div class="lg:col-span-2 mt-6">
-            <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30" id="payment-card">
-              <h2 class="font-display font-bold text-lg mb-2">Pay now</h2>
-              <p class="text-[var(--mane-gray)] mb-4">Complete payment with card, bank transfer, or USSD. Secured by Paystack.</p>
-              <p class="text-2xl font-bold mb-4" id="pay-amount">₦45,000</p>
-              <button type="button" class="btn btn-primary" id="pay-btn">Pay ₦45,000</button>
-            </div>
-            <div class="card border border-[var(--mane-success)]/50 bg-[var(--mane-success)]/10 hidden" id="payment-success">
-              <p class="font-display font-bold text-[var(--mane-success)]">Payment successful</p>
-              <p class="text-sm text-[var(--mane-gray)] mt-1">Your driver is on the way. Track above.</p>
-            </div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div id="map" aria-label="Live map showing driver and pickup location"></div>
           </div>
         </div>
-        <div class="mt-8 flex flex-wrap gap-4">
+
+        <div class="mt-6">
+          <div class="price-display card" id="payment-card">
+            <h2 class="font-display mb-2" style="font-size:1.1rem">Pay now</h2>
+            <p class="text-muted mb-4">Complete payment with card, bank transfer, or USSD. Secured by Paystack.</p>
+            <p class="price-amount mb-4" id="pay-amount">₦45,000</p>
+            <button type="button" class="btn btn-primary" id="pay-btn">Pay ₦45,000</button>
+          </div>
+          <div class="card success-card hidden mt-4" id="payment-success">
+            <p class="font-display" style="color:var(--green-bright);font-weight:700">Payment successful</p>
+            <p class="text-muted mt-2" style="font-size:0.85rem">Your driver is on the way. Track above.</p>
+          </div>
+        </div>
+
+        <div class="flex-wrap mt-8">
           <a href="book-car.html" class="btn btn-outline">Book another car</a>
           <a href="index.html" class="btn btn-ghost">Back to home</a>
         </div>
@@ -99,70 +99,111 @@
   </main>
 
   <footer class="site-footer">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <p class="text-sm text-neutral-500">© Mane Group. Available across major cities in Nigeria.</p>
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr repeat(2,auto);gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem">
+        <div>
+          <div class="footer-brand">Mane Group</div>
+          <p style="font-size:0.82rem;color:#666;margin-top:0.4rem;max-width:220px">
+            Premium mobility and logistics across Nigeria. Trusted by thousands.
+          </p>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
+            <span class="trust-chip">🔒 Escrow protected</span>
+            <span class="trust-chip">✓ Verified drivers</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Logistics</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="services.html">Services</a>
+            <a href="book-car.html">Book a Car</a>
+            <a href="register-car.html">List Your Car</a>
+            <a href="fleet-owner.html">Fleet Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Delivery</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="delivery/">Send a Parcel</a>
+            <a href="delivery/track.html">Track Delivery</a>
+            <a href="delivery/rider.html">Rider App</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #222;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <p style="font-size:0.78rem;color:#444">© 2025 Mane Group. Available across major cities in Nigeria.</p>
+        <p style="font-size:0.78rem;color:#444">Payments secured by Paystack · All drivers verified</p>
+      </div>
     </div>
   </footer>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://js.paystack.co/v2/inline.js"></script>
   <script src="js/paystack-config.js"></script>
   <script src="js/maps.js"></script>
   <script src="js/paystack.js"></script>
   <script>
-    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
-      const nav = document.querySelector('.site-header nav');
-      nav?.classList.toggle('hidden');
-      nav?.classList.toggle('flex');
+document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+  document.getElementById('site-nav')?.classList.toggle('open');
+});
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var city = params.get('city') || 'lagos';
+  var carType = params.get('car_type') || 'standard';
+  var duration = params.get('duration') || '24';
+  var email = params.get('email') || 'customer@manegroup.com';
+  var amount = parseInt(params.get('amount'), 10) || 45000;
+  var drivers = [
+    { name: 'Adebayo Okonkwo', phone: '0803 456 7890', initial: 'A' },
+    { name: 'Chidi Nnamdi', phone: '0802 111 2233', initial: 'C' },
+    { name: 'Emeka Okafor', phone: '0815 444 5566', initial: 'E' }
+  ];
+  var cars = {
+    standard: { name: 'Toyota Camry 2022', plate: 'ABC 123 XY' },
+    suv: { name: 'Toyota Prado 2021', plate: 'LAG 456 AB' },
+    luxury: { name: 'Mercedes S-Class 2023', plate: 'ABJ 789 CD' },
+    bus: { name: 'Coaster Bus 2020', plate: 'PHC 012 EF' }
+  };
+  var d = drivers[Math.floor(Math.random() * drivers.length)];
+  var c = cars[carType] || cars.standard;
+  document.getElementById('driver-name').textContent = d.name;
+  document.getElementById('driver-initial').textContent = d.initial;
+  document.getElementById('driver-phone').textContent = d.phone;
+  document.getElementById('car-details').textContent = c.name;
+  document.getElementById('plate-number').textContent = c.plate;
+  document.getElementById('booking-duration').textContent = duration + ' hours';
+  document.getElementById('pay-amount').textContent = '₦' + amount.toLocaleString();
+  document.getElementById('pay-btn').textContent = 'Pay ₦' + amount.toLocaleString();
+
+  if (window.ManeMaps && document.getElementById('map')) {
+    var center = ManeMaps.getCityCenter(city);
+    var map = ManeMaps.initMap('map', { center: [center.lat, center.lng], zoom: 14 });
+    ManeMaps.addMarker(map, center.lat, center.lng, { icon: 'pickup' });
+    var driverPos = ManeMaps.offsetCoord(center.lat, center.lng, -400, 300);
+    ManeMaps.addMarker(map, driverPos[0], driverPos[1], { icon: 'driver' });
+    setTimeout(function() { map.invalidateSize(); }, 100);
+  }
+
+  document.getElementById('pay-btn').addEventListener('click', function() {
+    ManePaystack.payNaira(amount, email, 'MANE-CAR-' + Date.now(), function() {
+      document.getElementById('payment-card').classList.add('hidden');
+      document.getElementById('payment-success').classList.remove('hidden');
     });
-    (function() {
-      var params = new URLSearchParams(window.location.search);
-      var city = params.get('city') || 'lagos';
-      var carType = params.get('car_type') || 'standard';
-      var duration = params.get('duration') || '24';
-      var email = params.get('email') || 'customer@manegroup.com';
-      var amount = parseInt(params.get('amount'), 10) || 45000;
-      var drivers = [
-        { name: 'Adebayo Okonkwo', phone: '0803 456 7890', initial: 'A' },
-        { name: 'Chidi Nnamdi', phone: '0802 111 2233', initial: 'C' },
-        { name: 'Emeka Okafor', phone: '0815 444 5566', initial: 'E' }
-      ];
-      var cars = {
-        standard: { name: 'Toyota Camry 2022', plate: 'ABC 123 XY' },
-        suv: { name: 'Toyota Prado 2021', plate: 'LAG 456 AB' },
-        luxury: { name: 'Mercedes S-Class 2023', plate: 'ABJ 789 CD' },
-        bus: { name: 'Coaster Bus 2020', plate: 'PHC 012 EF' }
-      };
-      var d = drivers[Math.floor(Math.random() * drivers.length)];
-      var c = cars[carType] || cars.standard;
-      document.getElementById('driver-name').textContent = d.name;
-      document.getElementById('driver-initial').textContent = d.initial;
-      document.getElementById('driver-phone').textContent = d.phone;
-      document.getElementById('car-details').textContent = c.name;
-      document.getElementById('plate-number').textContent = c.plate;
-      document.getElementById('booking-duration').textContent = duration + ' hours';
-      document.getElementById('pay-amount').textContent = '₦' + amount.toLocaleString();
-      document.getElementById('pay-btn').textContent = 'Pay ₦' + amount.toLocaleString();
-
-      // Map: city center, pickup + driver (simulated en route)
-      if (window.ManeMaps && document.getElementById('map')) {
-        var center = ManeMaps.getCityCenter(city);
-        var map = ManeMaps.initMap('map', { center: [center.lat, center.lng], zoom: 14 });
-        ManeMaps.addMarker(map, center.lat, center.lng, { icon: 'pickup' });
-        var driverPos = ManeMaps.offsetCoord(center.lat, center.lng, -400, 300);
-        ManeMaps.addMarker(map, driverPos[0], driverPos[1], { icon: 'driver' });
-        setTimeout(function() { map.invalidateSize(); }, 100);
-      }
-
-      // Paystack
-      document.getElementById('pay-btn').addEventListener('click', function() {
-        ManePaystack.payNaira(amount, email, 'MANE-CAR-' + Date.now(), function() {
-          document.getElementById('payment-card').classList.add('hidden');
-          document.getElementById('payment-success').classList.remove('hidden');
-        });
-      });
-    })();
+  });
+})();
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(16px)';
+  card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  observer.observe(card);
+});
   </script>
 </body>
 </html>

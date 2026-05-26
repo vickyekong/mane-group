@@ -7,216 +7,240 @@
   <title>Mane Group | Premium Mobility & Logistics — Nigeria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+    <div class="container site-header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+        <div class="brand-mark">M</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Mane Group</span>
+          <span class="brand-sub">Mobility & Logistics</span>
+        </div>
       </a>
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="services.html">Services</a>
         <a href="book-car.html">Book a Car</a>
-        <a href="register-car.html">Register Your Car</a>
-        <a class="btn btn-ghost btn-small" href="fleet-owner.html">Fleet Dashboard</a>
-        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+        <a href="register-car.html">List Your Car</a>
+        <a href="fleet-owner.html">Fleet</a>
       </nav>
-      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+      <div class="nav-cta">
+        <a href="delivery/" class="btn btn-primary btn-sm">Send a Parcel</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('site-nav').classList.toggle('open')">☰</button>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="relative bg-[var(--mane-black)] text-white py-16 sm:py-24 px-4 overflow-hidden">
-      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1920&q=80" alt="Premium cars and mobility in the city" class="absolute inset-0 w-full h-full object-cover opacity-30" />
-      <div class="relative max-w-6xl mx-auto text-center z-10">
-        <p class="eyebrow text-[var(--mane-red)] mb-4">Mane Group</p>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold max-w-4xl mx-auto leading-tight">
-          Premium mobility and logistics across Nigeria
-        </h1>
-        <p class="text-lg sm:text-xl text-neutral-300 mt-6 max-w-2xl mx-auto">
-          Trusted car hire, fleet marketplace, and on-demand delivery. Book a ride, register your car, or track your fleet — all in one ecosystem.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 mt-10">
-          <a href="book-car.html" class="btn btn-primary text-lg px-8 py-3">Book a Car</a>
-          <a href="register-car.html" class="btn btn-outline border-white text-white hover:bg-white hover:text-[var(--mane-black)] text-lg px-8 py-3">Register Your Car</a>
-          <a href="fleet-owner.html" class="btn btn-ghost text-white hover:bg-white/10 text-lg px-8 py-3">Track Your Fleet</a>
-        </div>
-        <p class="text-sm text-neutral-400 mt-8">Available across major cities in Nigeria</p>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="py-16 sm:py-24 px-4" aria-labelledby="how-it-works">
-      <div class="max-w-6xl mx-auto">
-        <h2 id="how-it-works" class="font-display text-3xl sm:text-4xl font-bold text-center mb-4">How It Works</h2>
-        <p class="text-center text-[var(--mane-gray)] max-w-2xl mx-auto mb-12">Whether you're hiring a car, listing your vehicle, or managing logistics — we make it simple.</p>
-        <div class="grid md:grid-cols-3 gap-8">
-          <article class="card text-center overflow-hidden p-0">
-            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Professional car hire with driver" class="w-full h-48 object-cover" />
-            <div class="p-6">
-              <h3 class="font-display text-xl font-bold mb-2">People hiring cars</h3>
-            <p class="text-[var(--mane-gray)]">Choose your city, car type, and duration. Get a vetted driver and live tracking — every trip is secure and professional.</p>
-            <a href="book-car.html" class="btn btn-primary mt-4 w-full sm:w-auto">Book a Car</a>
-            </div>
-          </article>
-          <article class="card text-center overflow-hidden p-0">
-            <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=600&q=80" alt="Fleet vehicles ready for hire" class="w-full h-48 object-cover" />
-            <div class="p-6">
-              <h3 class="font-display text-xl font-bold mb-2">Car owners</h3>
-            <p class="text-[var(--mane-gray)]">Register your vehicle with proof of ownership and insurance. Use your own driver or get a Mane-assigned professional. Earn from your fleet.</p>
-            <a href="register-car.html" class="btn btn-primary mt-4 w-full sm:w-auto">Register Your Car</a>
-            </div>
-          </article>
-          <article class="card text-center overflow-hidden p-0">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Corporate transport and logistics" class="w-full h-48 object-cover" />
-            <div class="p-6">
-              <h3 class="font-display text-xl font-bold mb-2">Businesses</h3>
-            <p class="text-[var(--mane-gray)]">Corporate transport, logistics, and fleet management. Track vehicles in real time and deploy security when you need it.</p>
-            <a href="services.html#corporate" class="btn btn-primary mt-4 w-full sm:w-auto">Explore Services</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services overview -->
-    <section class="py-16 sm:py-24 px-4 bg-[var(--mane-black-soft)] text-white" aria-labelledby="services-overview">
-      <div class="max-w-6xl mx-auto">
-        <h2 id="services-overview" class="font-display text-3xl sm:text-4xl font-bold text-center mb-4">Our Services</h2>
-        <p class="text-center text-neutral-400 max-w-2xl mx-auto mb-12">Mane Logistics and Mane Delivery — one ecosystem, end-to-end mobility and logistics.</p>
-        <div class="grid sm:grid-cols-2 gap-6">
-          <div class="card card-dark border border-neutral-700 overflow-hidden p-0">
-            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80" alt="Mane Logistics — car hire and fleet" class="w-full h-56 object-cover opacity-90" />
-            <div class="p-6">
-              <h3 class="font-display text-xl font-bold text-[var(--mane-red)] mb-2">Mane Logistics</h3>
-              <p class="text-neutral-300 mb-4">Daily hire, long-term lease, airport pickups, inter-state travel, luxury hire. Sedans, SUVs, buses — with professional drivers and optional security.</p>
-              <a href="services.html" class="btn btn-primary">View Services</a>
-            </div>
-          </div>
-          <div class="card card-dark border border-neutral-700 overflow-hidden p-0">
-            <img src="https://images.unsplash.com/photo-1578575437130-527eed348bab?w=800&q=80" alt="Mane Delivery — on-demand delivery" class="w-full h-56 object-cover opacity-90" />
-            <div class="p-6">
-            <h3 class="font-display text-xl font-bold text-[var(--mane-red)] mb-2">Mane Delivery</h3>
-            <p class="text-neutral-300 mb-4">On-demand parcel and goods delivery in Akwa Ibom. Bike, car, or van. Request a rider, track in real time, and get your delivery with live ETA and in-app contact.</p>
-            <a href="delivery/" class="btn btn-primary">Open Mane Delivery</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Coverage -->
-    <section class="py-16 sm:py-24 px-4" aria-labelledby="coverage">
-      <div class="max-w-6xl mx-auto">
-        <div class="rounded-xl overflow-hidden mb-10 max-w-4xl mx-auto">
-          <img src="https://images.unsplash.com/photo-1489392191049-fc10ec97d64e?w=1200&q=80" alt="City skyline — we operate across Nigeria" class="w-full h-64 sm:h-80 object-cover" />
-        </div>
-        <div class="text-center">
-        <h2 id="coverage" class="font-display text-3xl sm:text-4xl font-bold mb-4">Available Across Nigeria</h2>
-        <p class="text-[var(--mane-gray)] max-w-2xl mx-auto mb-8">We operate in major cities including:</p>
-        <ul class="flex flex-wrap justify-center gap-3 text-[var(--mane-gray)]" role="list">
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Lagos</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Abuja</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Port Harcourt</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Ibadan</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Benin</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Uyo</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Calabar</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Enugu</li>
-          <li class="px-4 py-2 bg-neutral-100 rounded-full">Owerri</li>
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust -->
-    <section class="py-16 sm:py-24 px-4 bg-neutral-50" aria-labelledby="trust">
-      <div class="max-w-6xl mx-auto">
-        <h2 id="trust" class="font-display text-3xl sm:text-4xl font-bold text-center mb-12">Why Mane Group</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="text-center">
-            <div class="w-12 h-12 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center mx-auto mb-3"><span aria-hidden="true">🔒</span></div>
-            <h3 class="font-display font-bold mb-1">Security & verification</h3>
-            <p class="text-sm text-[var(--mane-gray)]">All vehicles and drivers verified. Optional armed escort and event security.</p>
-          </div>
-          <div class="text-center">
-            <div class="w-12 h-12 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center mx-auto mb-3"><span aria-hidden="true">👤</span></div>
-            <h3 class="font-display font-bold mb-1">Professional drivers</h3>
-            <p class="text-sm text-[var(--mane-gray)]">Vetted, trained drivers — or use your own, subject to Mane verification.</p>
-          </div>
-          <div class="text-center">
-            <div class="w-12 h-12 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center mx-auto mb-3"><span aria-hidden="true">📍</span></div>
-            <h3 class="font-display font-bold mb-1">Live tracking</h3>
-            <p class="text-sm text-[var(--mane-gray)]">Real-time GPS on every trip. Track your fleet or your ride.</p>
-          </div>
-          <div class="text-center">
-            <div class="w-12 h-12 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center mx-auto mb-3"><span aria-hidden="true">🇳🇬</span></div>
-            <h3 class="font-display font-bold mb-1">Built for Nigeria</h3>
-            <p class="text-sm text-[var(--mane-gray)]">Coverage and operations tailored to Nigerian cities and needs.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-16 px-4 bg-[var(--mane-black)] text-white text-center">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Ready to get started?</h2>
-        <p class="text-neutral-400 mb-6">Book a car, register your vehicle, or send a delivery — all from one place.</p>
-        <div class="flex flex-wrap justify-center gap-4">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow mb-2">Mane Group</p>
+        <h1>Premium mobility and logistics across Nigeria</h1>
+        <p class="lead">Trusted car hire, fleet marketplace, and on-demand delivery. Book a ride, list your car, or send a parcel — all in one ecosystem.</p>
+        <div class="hero-cta">
           <a href="book-car.html" class="btn btn-primary">Book a Car</a>
-          <a href="register-car.html" class="btn btn-outline border-white text-white hover:bg-white hover:text-[var(--mane-black)]">Register Your Car</a>
-          <a href="delivery/" class="btn btn-ghost text-white hover:bg-white/10">Mane Delivery</a>
+          <a href="delivery/" class="btn btn-outline">Send a Parcel</a>
+          <a href="register-car.html" class="btn btn-ghost">List Your Car</a>
+        </div>
+        <div class="trust-chips">
+          <span class="trust-chip">✓ Verified drivers</span>
+          <span class="trust-chip">✓ Escrow payments</span>
+          <span class="trust-chip">✓ Live tracking</span>
+          <span class="trust-chip">✓ Built for Nigeria</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-value">12+</span>
+            <span class="stat-label">Cities</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">500+</span>
+            <span class="stat-label">Verified Drivers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">₦0</span>
+            <span class="stat-label">Lost to Fraud</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">24/7</span>
+            <span class="stat-label">Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="how-it-works">
+      <div class="container">
+        <h2 id="how-it-works" class="section-title font-display">How It Works</h2>
+        <p class="section-sub">Whether you're hiring a car, listing your vehicle, or sending a parcel — we make it simple.</p>
+        <div class="grid-3">
+          <article class="card how-card">
+            <span class="how-num">01</span>
+            <div class="how-icon">🚗</div>
+            <h3 class="font-display mb-2">Book a Car</h3>
+            <p class="text-muted mb-4">Choose your city, car type, and duration. Get a vetted driver and live tracking on every trip.</p>
+            <a href="book-car.html" class="btn btn-primary btn-sm">Book a Car</a>
+          </article>
+          <article class="card how-card">
+            <span class="how-num">02</span>
+            <div class="how-icon">📋</div>
+            <h3 class="font-display mb-2">List Your Car</h3>
+            <p class="text-muted mb-4">Register your vehicle with proof of ownership. Earn from your fleet with Mane-assigned or your own driver.</p>
+            <a href="register-car.html" class="btn btn-primary btn-sm">List Your Car</a>
+          </article>
+          <article class="card how-card">
+            <span class="how-num">03</span>
+            <div class="how-icon">📦</div>
+            <h3 class="font-display mb-2">Send a Parcel</h3>
+            <p class="text-muted mb-4">Describe your parcel, get a price, and track your rider in real time. Escrow keeps your money safe.</p>
+            <a href="delivery/" class="btn btn-primary btn-sm">Send a Parcel</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <h2 id="services-heading" class="section-title font-display">Our Services</h2>
+        <p class="section-sub">Two products, one trusted platform for mobility and logistics in Nigeria.</p>
+        <div class="grid-2">
+          <article class="card card-accent-top">
+            <h3 class="font-display" style="color:var(--red)">Mane Logistics</h3>
+            <p class="text-muted mt-2 mb-4">Premium car hire with professional drivers. Standard, SUV, luxury, and buses — city rates, overtime protection, optional security.</p>
+            <a href="book-car.html" class="btn btn-primary btn-sm">Book a Car</a>
+          </article>
+          <article class="card card-accent-top">
+            <h3 class="font-display" style="color:var(--red)">Mane Delivery</h3>
+            <p class="text-muted mt-2 mb-4">On-demand parcel delivery by bike, car, or van. Escrow payments, OTP confirmation, and GPS photo proof.</p>
+            <a href="delivery/" class="btn btn-outline btn-sm">Send a Parcel</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="why-us">
+      <div class="container">
+        <h2 id="why-us" class="section-title font-display">Why Mane Group</h2>
+        <p class="section-sub">Built for trust, safety, and scale across Nigerian cities.</p>
+        <div class="grid-4">
+          <div class="card" style="text-align:center">
+            <div class="trust-icon-wrap">🔒</div>
+            <h3 class="font-display mb-2" style="font-size:1rem">Security & Verification</h3>
+            <p class="text-muted" style="font-size:0.9rem">Every driver and vehicle verified before they go live on the platform.</p>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="trust-icon-wrap">👔</div>
+            <h3 class="font-display mb-2" style="font-size:1rem">Professional Drivers</h3>
+            <p class="text-muted" style="font-size:0.9rem">Trained, rated drivers for car hire and delivery — not gig chaos.</p>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="trust-icon-wrap">💰</div>
+            <h3 class="font-display mb-2" style="font-size:1rem">Escrow Payments</h3>
+            <p class="text-muted" style="font-size:0.9rem">Funds held until delivery is confirmed. You never lose a kobo to fraud.</p>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="trust-icon-wrap">📍</div>
+            <h3 class="font-display mb-2" style="font-size:1rem">Live Tracking</h3>
+            <p class="text-muted" style="font-size:0.9rem">Real-time maps for trips and deliveries across supported cities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="coverage">
+      <div class="container">
+        <h2 id="coverage" class="section-title font-display">Coverage</h2>
+        <p class="section-sub">Available across major cities in Nigeria. Delivery currently in Akwa Ibom.</p>
+        <div class="coverage-pills">
+          <span class="coverage-pill">Lagos</span>
+          <span class="coverage-pill">Abuja</span>
+          <span class="coverage-pill">Port Harcourt</span>
+          <span class="coverage-pill">Ibadan</span>
+          <span class="coverage-pill">Benin</span>
+          <span class="coverage-pill">Uyo</span>
+          <span class="coverage-pill">Calabar</span>
+          <span class="coverage-pill">Enugu</span>
+          <span class="coverage-pill">Owerri</span>
+          <span class="coverage-pill">Kano</span>
+          <span class="coverage-pill">Kaduna</span>
+          <span class="coverage-pill">Warri</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container">
+        <h2 class="font-display section-title" style="margin-bottom:0.5rem">Ready to move?</h2>
+        <p class="text-muted mb-6">Book a car or send a parcel in minutes.</p>
+        <div class="hero-cta">
+          <a href="book-car.html" class="btn btn-primary">Book a Car</a>
+          <a href="delivery/" class="btn btn-outline">Send a Parcel</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap justify-between gap-8 mb-8">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr repeat(2,auto);gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem">
         <div>
-          <span class="footer-brand text-lg">Mane Group</span>
-          <p class="text-sm text-neutral-500 mt-1">Mobility & Logistics — Nigeria</p>
-        </div>
-        <div class="flex flex-wrap gap-8">
-          <div>
-            <h4 class="font-display font-bold text-white mb-2">Mane Logistics</h4>
-            <ul class="space-y-1 text-sm">
-              <li><a href="services.html">Services</a></li>
-              <li><a href="book-car.html">Book a Car</a></li>
-              <li><a href="register-car.html">Register Your Car</a></li>
-              <li><a href="fleet-owner.html">Fleet Dashboard</a></li>
-            </ul>
+          <div class="footer-brand">Mane Group</div>
+          <p style="font-size:0.82rem;color:#666;margin-top:0.4rem;max-width:220px">
+            Premium mobility and logistics across Nigeria. Trusted by thousands.
+          </p>
+          <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
+            <span class="trust-chip">🔒 Escrow protected</span>
+            <span class="trust-chip">✓ Verified drivers</span>
           </div>
-          <div>
-            <h4 class="font-display font-bold text-white mb-2">Mane Delivery</h4>
-            <ul class="space-y-1 text-sm">
-              <li><a href="delivery/">Send a parcel</a></li>
-              <li><a href="delivery/rider.html">Rider app</a></li>
-            </ul>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Logistics</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="services.html">Services</a>
+            <a href="book-car.html">Book a Car</a>
+            <a href="register-car.html">List Your Car</a>
+            <a href="fleet-owner.html">Fleet Dashboard</a>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Delivery</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <a href="delivery/">Send a Parcel</a>
+            <a href="delivery/track.html">Track Delivery</a>
+            <a href="delivery/rider.html">Rider App</a>
           </div>
         </div>
       </div>
-      <p class="text-sm text-neutral-500 border-t border-neutral-800 pt-6">© Mane Group. Available across major cities in Nigeria.</p>
+      <div style="border-top:1px solid #222;padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <p style="font-size:0.78rem;color:#444">© 2025 Mane Group. Available across major cities in Nigeria.</p>
+        <p style="font-size:0.78rem;color:#444">Payments secured by Paystack · All drivers verified</p>
+      </div>
     </div>
   </footer>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
-      const nav = document.querySelector('.site-header nav');
-      nav?.classList.toggle('hidden');
-      nav?.classList.toggle('flex');
-    });
+document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+  document.getElementById('site-nav')?.classList.toggle('open');
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(16px)';
+  card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  observer.observe(card);
+});
   </script>
 </body>
 </html>
