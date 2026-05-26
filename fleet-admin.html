@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mane Logistics — Admin dashboard. Track all cars, trips, drivers, and revenue." />
+  <title>Fleet Admin Dashboard | Mane Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="index.html">
+        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="book-car.html">Book a Car</a>
+        <a href="register-car.html">Register Your Car</a>
+        <a href="fleet-owner.html">Owner Dashboard</a>
+        <a href="fleet-admin.html" aria-current="page">Admin</a>
+        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-8 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1920&q=80" alt="Fleet admin dashboard" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+      <div class="relative max-w-6xl mx-auto z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Mane admin</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold">Fleet admin dashboard</h1>
+        <p class="text-neutral-400 mt-2">View all cars on the map, track active trips, approve vehicles, monitor drivers, revenue, and deploy security.</p>
+      </div>
+    </section>
+
+    <section class="py-8 px-4">
+      <div class="max-w-6xl mx-auto">
+        <!-- Stats -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="card">
+            <p class="text-sm text-[var(--mane-gray)]">Total vehicles</p>
+            <p class="font-display text-2xl font-bold">48</p>
+          </div>
+          <div class="card">
+            <p class="text-sm text-[var(--mane-gray)]">Active trips</p>
+            <p class="font-display text-2xl font-bold text-[var(--mane-red)]">12</p>
+          </div>
+          <div class="card">
+            <p class="text-sm text-[var(--mane-gray)]">Pending approval</p>
+            <p class="font-display text-2xl font-bold">3</p>
+          </div>
+          <div class="card">
+            <p class="text-sm text-[var(--mane-gray)]">Revenue (today)</p>
+            <p class="font-display text-2xl font-bold text-[var(--mane-red)]">₦420,000</p>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="card p-0 overflow-hidden mb-8">
+          <h2 class="font-display font-bold text-lg p-4 border-b border-neutral-200">All cars — live map</h2>
+          <div id="map" class="min-h-[360px] w-full" aria-label="All fleet vehicles on the map"></div>
+        </div>
+
+        <!-- Pending approvals -->
+        <h2 class="font-display font-bold text-xl mb-4">Pending vehicle approvals</h2>
+        <div class="card overflow-hidden p-0 mb-8">
+          <table class="w-full text-left" role="grid">
+            <thead class="bg-neutral-50 border-b border-neutral-200">
+              <tr>
+                <th class="p-4 font-display font-bold">Owner</th>
+                <th class="p-4 font-display font-bold">Vehicle</th>
+                <th class="p-4 font-display font-bold">City</th>
+                <th class="p-4 font-display font-bold">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-neutral-100">
+                <td class="p-4">Oluwaseun Adeyemi</td>
+                <td class="p-4">Honda Accord 2023 — LAG 789 GH</td>
+                <td class="p-4">Lagos</td>
+                <td class="p-4"><button type="button" class="btn btn-primary btn-small mr-2">Approve</button><button type="button" class="btn btn-outline btn-small">Reject</button></td>
+              </tr>
+              <tr class="border-b border-neutral-100">
+                <td class="p-4">Ibrahim Musa</td>
+                <td class="p-4">Toyota Highlander 2022 — ABJ 321 JK</td>
+                <td class="p-4">Abuja</td>
+                <td class="p-4"><button type="button" class="btn btn-primary btn-small mr-2">Approve</button><button type="button" class="btn btn-outline btn-small">Reject</button></td>
+              </tr>
+              <tr>
+                <td class="p-4">Ngozi Eze</td>
+                <td class="p-4">Coaster Bus 2020 — PHC 654 LM</td>
+                <td class="p-4">Port Harcourt</td>
+                <td class="p-4"><button type="button" class="btn btn-primary btn-small mr-2">Approve</button><button type="button" class="btn btn-outline btn-small">Reject</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Active trips -->
+        <h2 class="font-display font-bold text-xl mb-4">Active trips</h2>
+        <div class="card overflow-hidden p-0 mb-8">
+          <table class="w-full text-left" role="grid">
+            <thead class="bg-neutral-50 border-b border-neutral-200">
+              <tr>
+                <th class="p-4 font-display font-bold">Trip ID</th>
+                <th class="p-4 font-display font-bold">Vehicle</th>
+                <th class="p-4 font-display font-bold">Driver</th>
+                <th class="p-4 font-display font-bold">Duration</th>
+                <th class="p-4 font-display font-bold">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-neutral-100"><td class="p-4">#TR-2847</td><td class="p-4">Camry ABC 123 XY</td><td class="p-4">Adebayo O.</td><td class="p-4">24 hrs</td><td class="p-4"><a href="#" class="btn btn-outline btn-small">Track</a></td></tr>
+              <tr class="border-b border-neutral-100"><td class="p-4">#TR-2846</td><td class="p-4">Prado LAG 456 AB</td><td class="p-4">Chidi N.</td><td class="p-4">8 hrs</td><td class="p-4"><a href="#" class="btn btn-outline btn-small">Track</a></td></tr>
+              <tr><td class="p-4">#TR-2845</td><td class="p-4">Mercedes ABJ 789</td><td class="p-4">Emeka O.</td><td class="p-4">4 hrs</td><td class="p-4"><a href="#" class="btn btn-outline btn-small">Track</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Security deployment -->
+        <h2 class="font-display font-bold text-xl mb-4">Deploy security</h2>
+        <div class="card max-w-xl">
+          <p class="text-[var(--mane-gray)] mb-4">Request armed escort, bouncer, or close protection for a trip or event.</p>
+          <div class="flex flex-wrap gap-4">
+            <button type="button" class="btn btn-primary">Request security escort</button>
+            <button type="button" class="btn btn-outline">View security roster</button>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="fleet-owner.html" class="btn btn-ghost">Owner dashboard</a>
+          <a href="delivery/admin.html" class="btn btn-primary">Mane Delivery admin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-sm text-neutral-500">© Mane Group. Available across major cities in Nigeria.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/maps.js"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+    if (window.ManeMaps && document.getElementById('map')) {
+      var center = ManeMaps.getCityCenter('lagos');
+      var map = ManeMaps.initMap('map', { center: [center.lat, center.lng], zoom: 12 });
+      var positions = [[0, 0], [300, -200], [-250, 300], [200, 250], [-300, -150]];
+      positions.forEach(function (off, i) {
+        var p = ManeMaps.offsetCoord(center.lat, center.lng, off[0], off[1]);
+        ManeMaps.addMarker(map, p[0], p[1], { icon: 'car' });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* Mane Group — Design System
+   Red and black. Premium, trust-driven, Nigerian market. */
+
+:root {
+  --mane-black: #0a0a0a;
+  --mane-black-soft: #141414;
+  --mane-white: #fafafa;
+  --mane-gray: #737373;
+  --mane-gray-light: #a3a3a3;
+  --mane-red: #b91c1c;
+  --mane-red-light: #dc2626;
+  --mane-red-dark: #991b1b;
+  --mane-red-muted: #fef2f2;
+  --mane-success: #16a34a;
+  --mane-error: #dc2626;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--mane-white);
+  color: var(--mane-black);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Typography */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; }
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mane-red);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+.btn-primary {
+  background: var(--mane-red);
+  color: var(--mane-white);
+  border-color: var(--mane-red);
+}
+.btn-primary:hover { background: var(--mane-red-light); border-color: var(--mane-red-light); color: var(--mane-white); }
+.btn-outline {
+  background: transparent;
+  color: var(--mane-black);
+  border-color: var(--mane-black);
+}
+.btn-outline:hover { background: var(--mane-black); color: var(--mane-white); }
+.btn-ghost {
+  background: transparent;
+  color: var(--mane-black);
+}
+.btn-ghost:hover { background: rgba(0,0,0,0.05); }
+.btn-white {
+  background: var(--mane-white);
+  color: var(--mane-black);
+  border-color: var(--mane-white);
+}
+.btn-white:hover { background: var(--mane-gray-light); border-color: var(--mane-gray-light); }
+
+/* Header */
+.site-header {
+  background: var(--mane-black);
+  color: var(--mane-white);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.site-header .brand { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+.site-header .brand-text { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.site-header .brand-tagline { font-size: 0.7rem; opacity: 0.8; display: block; }
+.site-header nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+}
+.site-header nav a:hover { background: rgba(255,255,255,0.1); }
+.site-header .btn-ghost { color: var(--mane-white); }
+.site-header .btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--mane-white); }
+.site-header .btn-primary { color: var(--mane-white); background: var(--mane-red); border-color: var(--mane-red); }
+.site-header .btn-primary:hover { background: var(--mane-red-light); border-color: var(--mane-red-light); color: var(--mane-white); }
+
+/* Footer */
+.site-footer {
+  background: var(--mane-black);
+  color: var(--mane-white);
+  padding: 3rem 0 1.5rem;
+  margin-top: 4rem;
+}
+.site-footer a { color: var(--mane-gray-light); text-decoration: none; }
+.site-footer a:hover { color: var(--mane-red); }
+.site-footer .footer-brand { font-family: var(--font-display); font-weight: 700; color: var(--mane-white); }
+
+/* Cards */
+.card {
+  background: var(--mane-white);
+  border: 1px solid #e5e5e5;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-dark {
+  background: var(--mane-black-soft);
+  color: var(--mane-white);
+  border-color: #262626;
+}
+
+/* Forms */
+input, select, textarea {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e5e5;
+  border-radius: var(--radius);
+  width: 100%;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--mane-red);
+}
+label { font-weight: 500; display: block; margin-bottom: 0.25rem; }
+.form-group { margin-bottom: 1rem; }
+
+/* Real map (Leaflet) — ensure container has height */
+#map, #nav-map, #active-job-map {
+  min-height: 280px;
+}
+.leaflet-container { font-family: var(--font-sans); }
+
+/* Map placeholder */
+.map-placeholder {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border-radius: var(--radius-lg);
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mane-gray-light);
+  position: relative;
+  overflow: hidden;
+}
+.map-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23333' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* Delivery app — same design tokens, slightly different layout */
+.delivery-header { background: var(--mane-black); color: var(--mane-white); }
+.delivery-header .brand { color: inherit; }
+
+/* Status badges */
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+.badge-available { background: #dcfce7; color: #166534; }
+.badge-on-trip { background: #fef3c7; color: #92400e; }
+.badge-maintenance { background: #fee2e2; color: #991b1b; }
+.badge-picked-up { background: #dbeafe; color: #1e40af; }
+.badge-delivered { background: #dcfce7; color: #166534; }
+
+.font-display { font-family: var(--font-display); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for a11y */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 999;
+  padding: 0.5rem 1rem;
+  background: var(--mane-red);
+  color: var(--mane-white);
+  font-weight: 600;
+  border-radius: var(--radius);
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }

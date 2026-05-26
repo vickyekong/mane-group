@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Register your car with Mane Logistics — earn from your vehicle. Provide your own driver or get a Mane-assigned professional." />
+  <title>Register Your Car | Mane Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="index.html">
+        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="book-car.html">Book a Car</a>
+        <a href="register-car.html" aria-current="page">Register Your Car</a>
+        <a class="btn btn-ghost btn-small" href="fleet-owner.html">Fleet Dashboard</a>
+        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-12 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1920&q=80" alt="Register your car with Mane fleet" class="absolute inset-0 w-full h-full object-cover opacity-25" />
+      <div class="relative max-w-3xl mx-auto text-center z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Mane Logistics</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">Register Your Car</h1>
+        <p class="text-neutral-400 mt-4">List your vehicle on our fleet marketplace. Use your own driver or get a Mane-assigned professional. All vehicles and drivers are verified.</p>
+      </div>
+    </section>
+
+    <section class="py-12 px-4">
+      <div class="max-w-2xl mx-auto">
+        <form id="register-car-form" class="space-y-8" action="#" method="post">
+          <!-- Owner details -->
+          <fieldset class="card">
+            <legend class="font-display text-xl font-bold mb-4">Owner details</legend>
+            <div class="form-group">
+              <label for="owner-name">Full name</label>
+              <input type="text" id="owner-name" name="owner_name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="owner-phone">Phone number</label>
+              <input type="tel" id="owner-phone" name="owner_phone" required placeholder="e.g. 08012345678" />
+            </div>
+            <div class="form-group">
+              <label for="owner-email">Email</label>
+              <input type="email" id="owner-email" name="owner_email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="owner-city">City / location</label>
+              <select id="owner-city" name="owner_city" required>
+                <option value="">Select city</option>
+                <option value="lagos">Lagos</option>
+                <option value="abuja">Abuja</option>
+                <option value="port-harcourt">Port Harcourt</option>
+                <option value="ibadan">Ibadan</option>
+                <option value="benin">Benin</option>
+                <option value="uyo">Uyo</option>
+                <option value="calabar">Calabar</option>
+                <option value="enugu">Enugu</option>
+                <option value="owerri">Owerri</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- Vehicle details -->
+          <fieldset class="card">
+            <legend class="font-display text-xl font-bold mb-4">Vehicle details</legend>
+            <div class="form-group">
+              <label for="car-brand">Car brand</label>
+              <input type="text" id="car-brand" name="car_brand" required placeholder="e.g. Toyota, Honda" />
+            </div>
+            <div class="form-group">
+              <label for="car-model">Model</label>
+              <input type="text" id="car-model" name="car_model" required placeholder="e.g. Camry, Accord" />
+            </div>
+            <div class="form-group">
+              <label for="car-year">Year of manufacture</label>
+              <input type="number" id="car-year" name="car_year" required min="2010" max="2025" placeholder="e.g. 2022" />
+            </div>
+            <div class="form-group">
+              <label for="plate-number">Plate number</label>
+              <input type="text" id="plate-number" name="plate_number" required placeholder="e.g. ABC 123 XY" />
+            </div>
+            <div class="form-group">
+              <label for="car-category">Car category</label>
+              <select id="car-category" name="car_category" required>
+                <option value="">Select category</option>
+                <option value="economy">Economy</option>
+                <option value="business">Business</option>
+                <option value="luxury">Luxury</option>
+                <option value="bus">Bus</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- Documents -->
+          <fieldset class="card">
+            <legend class="font-display text-xl font-bold mb-4">Documents</legend>
+            <div class="form-group">
+              <label for="proof-ownership">Proof of ownership</label>
+              <input type="file" id="proof-ownership" name="proof_ownership" accept=".pdf,.jpg,.jpeg,.png" required />
+              <p class="text-sm text-[var(--mane-gray)] mt-1">PDF or image. Vehicle papers or receipt of purchase.</p>
+            </div>
+            <div class="form-group">
+              <label for="insurance">Insurance documents</label>
+              <input type="file" id="insurance" name="insurance" accept=".pdf,.jpg,.jpeg,.png" required />
+              <p class="text-sm text-[var(--mane-gray)] mt-1">Valid insurance certificate.</p>
+            </div>
+            <div class="form-group" id="driver-license-group">
+              <label for="driver-license">Driver’s license (if you provide your own driver)</label>
+              <input type="file" id="driver-license" name="driver_license" accept=".pdf,.jpg,.jpeg,.png" />
+              <p class="text-sm text-[var(--mane-gray)] mt-1">Required only if you selected “I have a driver”.</p>
+            </div>
+          </fieldset>
+
+          <!-- Driver option -->
+          <fieldset class="card">
+            <legend class="font-display text-xl font-bold mb-4">Driver</legend>
+            <p class="text-[var(--mane-gray)] mb-4">Choose one option. All drivers are subject to Mane verification.</p>
+            <div class="space-y-4">
+              <label class="flex items-start gap-4 cursor-pointer max-w-full">
+                <input type="radio" name="driver_option" value="have_driver" id="have-driver" required class="mt-1 shrink-0 w-5 h-5" />
+                <span class="flex-1 min-w-0">
+                  <strong class="block mb-1">I have a driver</strong>
+                  <span class="text-[var(--mane-gray)] text-sm">I will provide driver details. They will be verified by Mane.</span>
+                </span>
+              </label>
+              <label class="flex items-start gap-4 cursor-pointer max-w-full">
+                <input type="radio" name="driver_option" value="no_driver" id="no-driver" class="mt-1 shrink-0 w-5 h-5" />
+                <span class="flex-1 min-w-0">
+                  <strong class="block mb-1">I don’t have a driver</strong>
+                  <span class="text-[var(--mane-gray)] text-sm">Mane will assign a vetted professional driver.</span>
+                </span>
+              </label>
+            </div>
+            <div id="own-driver-details" class="mt-6 hidden">
+              <h4 class="font-display font-bold mb-3">Your driver details</h4>
+              <div class="form-group">
+                <label for="driver-name">Driver full name</label>
+                <input type="text" id="driver-name" name="driver_name" placeholder="Driver's full name" />
+              </div>
+              <div class="form-group">
+                <label for="driver-phone">Driver phone</label>
+                <input type="tel" id="driver-phone" name="driver_phone" placeholder="08012345678" />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-wrap gap-4">
+            <button type="submit" class="btn btn-primary">Submit registration</button>
+            <a href="index.html" class="btn btn-ghost">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-sm text-neutral-500">© Mane Group. Available across major cities in Nigeria.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+    const haveDriver = document.getElementById('have-driver');
+    const noDriver = document.getElementById('no-driver');
+    const ownDriverDetails = document.getElementById('own-driver-details');
+    const driverLicense = document.getElementById('driver-license');
+    haveDriver?.addEventListener('change', function() {
+      ownDriverDetails?.classList.toggle('hidden', !this.checked);
+      driverLicense?.toggleAttribute('required', this.checked);
+    });
+    noDriver?.addEventListener('change', function() {
+      ownDriverDetails?.classList.toggle('hidden', true);
+      driverLicense?.removeAttribute('required');
+    });
+    document.getElementById('register-car-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Registration submitted. Mane will verify your documents and contact you within 24–48 hours.');
+      window.location.href = 'fleet-owner.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Book a car with Mane Logistics — choose city, car type, duration. Professional drivers and live tracking." />
+  <title>Book a Car | Mane Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="index.html">
+        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="book-car.html" aria-current="page">Book a Car</a>
+        <a href="register-car.html">Register Your Car</a>
+        <a class="btn btn-ghost btn-small" href="fleet-owner.html">Fleet Dashboard</a>
+        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-12 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1920&q=80" alt="Book a car with professional driver" class="absolute inset-0 w-full h-full object-cover opacity-25" />
+      <div class="relative max-w-3xl mx-auto text-center z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Mane Logistics</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">Book a Car</h1>
+        <p class="text-neutral-400 mt-4">All cars come with a professional driver. Optional security add-ons available.</p>
+      </div>
+    </section>
+
+    <section class="py-12 px-4">
+      <div class="max-w-2xl mx-auto">
+        <form id="book-car-form" class="space-y-8" action="book-confirmation.html" method="get">
+          <div class="card">
+            <h2 class="font-display text-xl font-bold mb-4">1. Select your city</h2>
+            <div class="form-group">
+              <label for="city">City</label>
+              <select id="city" name="city" required>
+                <option value="">Select city</option>
+                <option value="lagos">Lagos</option>
+                <option value="abuja">Abuja</option>
+                <option value="port-harcourt">Port Harcourt</option>
+                <option value="ibadan">Ibadan</option>
+                <option value="benin">Benin</option>
+                <option value="uyo">Uyo</option>
+                <option value="calabar">Calabar</option>
+                <option value="enugu">Enugu</option>
+                <option value="owerri">Owerri</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-xl font-bold mb-4">2. Trip plan</h2>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Choose whether you’re travelling within one state or across states.</p>
+            <div class="grid sm:grid-cols-2 gap-4" role="group" aria-labelledby="trip-plan-label">
+              <span id="trip-plan-label" class="sr-only">Within state or out of state</span>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 flex items-start gap-4 p-4">
+                <input type="radio" name="trip_plan" value="within_state" class="mt-1 shrink-0" checked />
+                <div>
+                  <span class="font-display font-bold block">Within state</span>
+                  <span class="text-sm text-[var(--mane-gray)]">Travel within the same state or city. Standard rates apply.</span>
+                </div>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 flex items-start gap-4 p-4">
+                <input type="radio" name="trip_plan" value="out_of_state" class="mt-1 shrink-0" />
+                <div>
+                  <span class="font-display font-bold block">Out of state</span>
+                  <span class="text-sm text-[var(--mane-gray)]">Inter-state travel. Long-distance rates; ideal for Lagos–Abuja, etc.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-xl font-bold mb-4">3. Car type</h2>
+            <div class="grid sm:grid-cols-2 gap-4" role="group" aria-labelledby="car-type-label">
+              <span id="car-type-label" class="sr-only">Choose car type</span>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5">
+                <input type="radio" name="car_type" value="standard" class="sr-only" checked />
+                <span class="font-display font-bold">Standard</span>
+                <span class="text-sm text-[var(--mane-gray)] block mt-1">Sedan, economy. 1–4 passengers.</span>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5">
+                <input type="radio" name="car_type" value="suv" class="sr-only" />
+                <span class="font-display font-bold">SUV</span>
+                <span class="text-sm text-[var(--mane-gray)] block mt-1">Spacious, robust. Families, terrain.</span>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5">
+                <input type="radio" name="car_type" value="luxury" class="sr-only" />
+                <span class="font-display font-bold">Luxury</span>
+                <span class="text-sm text-[var(--mane-gray)] block mt-1">Premium vehicles, chauffeur.</span>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5">
+                <input type="radio" name="car_type" value="bus" class="sr-only" />
+                <span class="font-display font-bold">Bus</span>
+                <span class="text-sm text-[var(--mane-gray)] block mt-1">Coaster, Hummer, or Toyota Hiace. Groups.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-xl font-bold mb-4">4. Duration</h2>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Rates vary by city. Shown below for your selected city and car type.</p>
+            <div class="grid sm:grid-cols-3 gap-4" role="group" aria-labelledby="duration-label">
+              <span id="duration-label" class="sr-only">Choose duration</span>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center">
+                <input type="radio" name="duration" value="4" class="sr-only" />
+                <span class="font-display font-bold block">4 hours</span>
+                <span class="text-sm text-[var(--mane-gray)]" id="dur-4-price">From ₦19,500</span>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center">
+                <input type="radio" name="duration" value="8" class="sr-only" />
+                <span class="font-display font-bold block">8 hours</span>
+                <span class="text-sm text-[var(--mane-gray)]" id="dur-8-price">From ₦35,750</span>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 text-center">
+                <input type="radio" name="duration" value="24" class="sr-only" checked />
+                <span class="font-display font-bold block">24 hours</span>
+                <span class="text-sm text-[var(--mane-gray)]" id="dur-24-price">From ₦65,000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card bg-neutral-50 border border-neutral-200">
+            <h2 class="font-display font-bold text-lg mb-2">Overtime</h2>
+            <p class="text-[var(--mane-gray)] text-sm mb-2">If you exceed your booked duration, overtime applies at <strong>₦<span id="overtime-rate">5,000</span> per hour</strong> (or part thereof). We’ll confirm exact overtime terms at booking. Airport pick-ups and drop-offs may have different arrangements.</p>
+            <p class="text-xs text-[var(--mane-gray)]">Standard practice aligned with local car hire operators. Overtime charged only when the trip runs beyond the booked time.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-xl font-bold mb-4">5. Optional add-ons</h2>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Security is optional. All hires include a professional driver.</p>
+            <div class="grid sm:grid-cols-2 gap-4" role="group" aria-labelledby="addons-label">
+              <span id="addons-label" class="sr-only">Security add-ons</span>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 flex items-center gap-4 p-4 min-h-[80px]">
+                <input type="checkbox" name="addon_security_escort" value="1" class="shrink-0 w-5 h-5" />
+                <div class="min-w-0">
+                  <span class="font-display font-bold block">Security escort</span>
+                  <span class="text-sm text-[var(--mane-gray)]">Armed escort for high-value or high-risk trips. +₦25,000</span>
+                </div>
+              </label>
+              <label class="card cursor-pointer border-2 border-transparent hover:border-[var(--mane-red)] has-[:checked]:border-[var(--mane-red)] has-[:checked]:bg-[var(--mane-red)]/5 flex items-center gap-4 p-4 min-h-[80px]">
+                <input type="checkbox" name="addon_bouncer" value="1" class="shrink-0 w-5 h-5" />
+                <div class="min-w-0">
+                  <span class="font-display font-bold block">Bouncer</span>
+                  <span class="text-sm text-[var(--mane-gray)]">Venue or event security. +₦15,000</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30">
+            <p class="font-display font-bold mb-2">Estimated total</p>
+            <p class="text-2xl font-bold" id="estimated-total">₦65,000</p>
+            <p class="text-sm text-[var(--mane-gray)] mt-1">Based on your city, car type, duration, and trip plan. Overtime extra if you exceed booked time.</p>
+            <input type="hidden" name="amount" id="amount-input" value="65000" />
+          </div>
+
+          <div class="card">
+            <h2 class="font-display font-bold text-lg mb-4">6. Your email (for payment)</h2>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <button type="submit" class="btn btn-primary">Confirm booking</button>
+            <a href="index.html" class="btn btn-ghost">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-sm text-neutral-500">© Mane Group. Available across major cities in Nigeria.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/car-hire-rates.js"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+
+    function getBookingOptions() {
+      var city = document.querySelector('#city')?.value || 'lagos';
+      var carType = document.querySelector('input[name="car_type"]:checked')?.value || 'standard';
+      var duration = document.querySelector('input[name="duration"]:checked')?.value || '24';
+      var plan = document.querySelector('input[name="trip_plan"]:checked')?.value || 'within_state';
+      return {
+        city: city,
+        carType: carType,
+        duration: duration,
+        outOfState: plan === 'out_of_state',
+        security: document.querySelector('input[name="addon_security_escort"]')?.checked || false,
+        bouncer: document.querySelector('input[name="addon_bouncer"]')?.checked || false
+      };
+    }
+
+    function getTotal() {
+      if (typeof ManeCarHireRates === 'undefined') return 65000;
+      var opts = getBookingOptions();
+      return ManeCarHireRates.getTotalNaira(opts);
+    }
+
+    function updateDurationLabels() {
+      if (typeof ManeCarHireRates === 'undefined') return;
+      var opts = getBookingOptions();
+      opts.duration = '4'; opts.security = false; opts.bouncer = false;
+      var city = opts.city || 'lagos';
+      var mult = ManeCarHireRates.CAR_MULTIPLIER[opts.carType] || 1;
+      if (opts.outOfState) mult *= ManeCarHireRates.OUT_OF_STATE_MULTIPLIER || 1.35;
+      [4, 8, 24].forEach(function(d) {
+        var base = ManeCarHireRates.getBaseRate(city, String(d));
+        var amt = Math.round(base * mult);
+        var el = document.getElementById('dur-' + d + '-price');
+        if (el) el.textContent = 'From ₦' + amt.toLocaleString();
+      });
+    }
+
+    function updateTotal() {
+      var total = getTotal();
+      var el = document.getElementById('estimated-total');
+      if (el) el.textContent = '₦' + total.toLocaleString();
+      var amountInput = document.getElementById('amount-input');
+      if (amountInput) amountInput.value = total;
+    }
+
+    function refreshAll() {
+      updateDurationLabels();
+      updateTotal();
+      var otEl = document.getElementById('overtime-rate');
+      if (otEl && typeof ManeCarHireRates !== 'undefined') otEl.textContent = ManeCarHireRates.getOvertimeRate().toLocaleString();
+    }
+
+    document.querySelector('#city')?.addEventListener('change', refreshAll);
+    document.querySelectorAll('input[name="car_type"], input[name="duration"], input[name="trip_plan"], input[name="addon_security_escort"], input[name="addon_bouncer"]').forEach(function(i) {
+      i.addEventListener('change', refreshAll);
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>

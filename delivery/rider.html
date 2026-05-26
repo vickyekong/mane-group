@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mane Delivery — Rider app. Receive, accept, and complete deliveries." />
+  <title>Rider app | Mane Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header delivery-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="../index.html">
+        <span class="brand-text">Mane Delivery · Rider<span class="brand-tagline">Delivery agents</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="rider.html" aria-current="page">Jobs</a>
+        <a href="index.html">Customer app</a>
+        <a class="btn btn-primary btn-small" href="../index.html">Mane Group</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-8 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80" alt="Rider app — delivery requests" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+      <div class="relative max-w-4xl mx-auto z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Rider app</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold">Delivery requests</h1>
+        <p class="text-neutral-400 mt-2">Receive requests, accept or decline, navigate via map, mark picked up and delivered.</p>
+      </div>
+    </section>
+
+    <section class="py-8 px-4">
+      <div class="max-w-4xl mx-auto">
+        <!-- New request (simulated) -->
+        <h2 class="font-display font-bold text-lg mb-4">New request</h2>
+        <div class="card border-2 border-[var(--mane-red)] mb-8" id="new-request">
+          <div class="flex flex-wrap justify-between gap-4 mb-4">
+            <div>
+              <p class="text-sm text-[var(--mane-gray)]">Pickup</p>
+              <p class="font-bold" id="req-pickup">Uyo, Akwa Ibom</p>
+            </div>
+            <div>
+              <p class="text-sm text-[var(--mane-gray)]">Delivery</p>
+              <p class="font-bold" id="req-delivery">Eket, Akwa Ibom</p>
+            </div>
+          </div>
+          <p class="text-sm text-[var(--mane-gray)] mb-2">Type: <strong id="req-type">Bike</strong> · Est. <strong id="req-price">₦2,500</strong></p>
+          <div class="flex gap-4">
+            <button type="button" class="btn btn-primary" id="accept-job">Accept</button>
+            <button type="button" class="btn btn-outline" id="decline-job">Decline</button>
+          </div>
+        </div>
+
+        <!-- Active job (shown after accept) -->
+        <div class="hidden mb-8" id="active-job">
+          <h2 class="font-display font-bold text-lg mb-4">Active delivery</h2>
+          <div class="card mb-4">
+            <p class="font-display font-bold text-[var(--mane-red)] mb-4">#DL-4821</p>
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <p class="text-sm text-[var(--mane-gray)]">Pickup</p>
+                <p class="font-bold" id="active-pickup">Uyo, Akwa Ibom</p>
+              </div>
+              <div>
+                <p class="text-sm text-[var(--mane-gray)]">Delivery</p>
+                <p class="font-bold" id="active-delivery">Eket, Akwa Ibom</p>
+              </div>
+            </div>
+            <div id="active-job-map" class="min-h-[200px] mb-4 rounded-lg" aria-label="Pickup and delivery on map"></div>
+            <div class="flex flex-wrap gap-4">
+              <button type="button" class="btn btn-primary" id="btn-picked-up">Mark Picked Up</button>
+              <button type="button" class="btn btn-primary hidden" id="btn-delivered">Mark Delivered</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completed (after delivered) -->
+        <div class="hidden card bg-[var(--mane-success)]/10 border border-[var(--mane-success)]/30" id="completed-job">
+          <p class="font-display font-bold text-[var(--mane-success)]">Delivery completed</p>
+          <p class="text-sm text-[var(--mane-gray)] mt-1">You will receive earnings for this trip. Wait for the next request.</p>
+        </div>
+
+        <!-- Map for navigation -->
+        <h2 class="font-display font-bold text-lg mt-8 mb-4">Navigate</h2>
+        <div class="card p-0 overflow-hidden">
+          <div id="nav-map" class="min-h-[280px] w-full" aria-label="Navigation map: pickup and delivery"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-sm text-neutral-500">© Mane Group · Mane Delivery. Rider app.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../js/maps.js"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+    function initRiderMaps() {
+      if (!window.ManeMaps) return;
+      var center = ManeMaps.getCityCenter('uyo');
+      if (document.getElementById('nav-map')) {
+        var navMap = ManeMaps.initMap('nav-map', { center: [center.lat, center.lng], zoom: 13 });
+        ManeMaps.addMarker(navMap, center.lat, center.lng, { icon: 'pickup' });
+        var dest = ManeMaps.offsetCoord(center.lat, center.lng, 500, 400);
+        ManeMaps.addMarker(navMap, dest[0], dest[1], { icon: 'delivery' });
+      }
+    }
+    function initActiveJobMap() {
+      if (!window.ManeMaps || !document.getElementById('active-job-map')) return;
+      var center = ManeMaps.getCityCenter('uyo');
+      var jobMap = ManeMaps.initMap('active-job-map', { center: [center.lat, center.lng], zoom: 13 });
+      ManeMaps.addMarker(jobMap, center.lat, center.lng, { icon: 'pickup' });
+      var dest = ManeMaps.offsetCoord(center.lat, center.lng, 500, 400);
+      ManeMaps.addMarker(jobMap, dest[0], dest[1], { icon: 'delivery' });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRiderMaps);
+    else initRiderMaps();
+
+    var newReq = document.getElementById('new-request');
+    var activeJob = document.getElementById('active-job');
+    var completedJob = document.getElementById('completed-job');
+    var btnPickedUp = document.getElementById('btn-picked-up');
+    var btnDelivered = document.getElementById('btn-delivered');
+    document.getElementById('accept-job')?.addEventListener('click', function() {
+      newReq.classList.add('hidden');
+      activeJob.classList.remove('hidden');
+      document.getElementById('active-pickup').textContent = document.getElementById('req-pickup').textContent;
+      document.getElementById('active-delivery').textContent = document.getElementById('req-delivery').textContent;
+      setTimeout(initActiveJobMap, 150);
+    });
+    document.getElementById('decline-job')?.addEventListener('click', function() {
+      newReq.classList.add('hidden');
+    });
+    btnPickedUp?.addEventListener('click', function() {
+      this.classList.add('hidden');
+      document.getElementById('btn-delivered').classList.remove('hidden');
+    });
+    btnDelivered?.addEventListener('click', function() {
+      activeJob.classList.add('hidden');
+      completedJob.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

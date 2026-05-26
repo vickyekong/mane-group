@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mane Logistics — Car hire, long-term lease, airport pickups, luxury hire, fleet and security services across Nigeria." />
+  <title>Services | Mane Logistics — Car Hire & Fleet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="index.html">
+        <span class="brand-text">Mane Group<span class="brand-tagline">Mobility & Logistics</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="book-car.html">Book a Car</a>
+        <a href="register-car.html">Register Your Car</a>
+        <a class="btn btn-ghost btn-small" href="fleet-owner.html">Fleet Dashboard</a>
+        <a class="btn btn-primary btn-small" href="delivery/">Mane Delivery</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-12 sm:py-16 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1920&q=80" alt="Car hire and fleet services" class="absolute inset-0 w-full h-full object-cover opacity-25" />
+      <div class="relative max-w-6xl mx-auto text-center z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Mane Logistics</p>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold">Car Hire & Fleet Services</h1>
+        <p class="text-neutral-400 mt-4 max-w-2xl mx-auto">Daily hire, long-term lease, airport pickups, inter-state travel, luxury hire, and security — all with professional drivers.</p>
+      </div>
+    </section>
+
+    <!-- Car hire services -->
+    <section class="py-16 px-4" aria-labelledby="car-hire">
+      <div class="max-w-6xl mx-auto">
+        <h2 id="car-hire" class="font-display text-2xl sm:text-3xl font-bold mb-8">Car Hire Services</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Daily car hire with driver" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-lg mb-2">Daily car hire</h3>
+              <p class="text-[var(--mane-gray)] text-sm mb-4">Book by the hour or full day. Ideal for meetings, errands, or city trips. All cars come with a vetted driver.</p>
+              <a href="book-car.html?duration=4" class="btn btn-primary btn-small">Book now</a>
+            </div>
+          </article>
+          <article class="card overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=600&q=80" alt="Long-term lease" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-lg mb-2">Long-term lease</h3>
+              <p class="text-[var(--mane-gray)] text-sm mb-4">Weekly or monthly rentals for businesses and individuals. Dedicated driver and vehicle for the period.</p>
+              <a href="book-car.html" class="btn btn-outline btn-small">Get a quote</a>
+            </div>
+          </article>
+          <article class="card overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="Airport pickups" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-lg mb-2">Airport pickups</h3>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Meet-and-greet at Lagos, Abuja, Port Harcourt, and other major airports. Flight tracking and professional drivers.</p>
+            <a href="book-car.html" class="btn btn-outline btn-small">Book pickup</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3 class="font-display font-bold text-lg mb-2">Inter-state travel</h3>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Comfortable long-distance trips between cities. Sedans, SUVs, or buses depending on group size.</p>
+            <a href="book-car.html" class="btn btn-outline btn-small">Book trip</a>
+          </article>
+          <article class="card">
+            <h3 class="font-display font-bold text-lg mb-2">Luxury car hire</h3>
+            <p class="text-[var(--mane-gray)] text-sm mb-4">Premium vehicles for events, corporate use, or special occasions. Chauffeur-driven and discreet.</p>
+            <a href="book-car.html?type=luxury" class="btn btn-outline btn-small">View luxury fleet</a>
+          </article>
+          <article class="card">
+            <h3 class="font-display font-bold text-lg mb-2">Corporate & logistics</h3>
+            <p class="text-[var(--mane-gray)] text-sm mb-4" id="corporate">Fleet solutions for businesses. Track vehicles, manage drivers, and deploy transport at scale.</p>
+            <a href="fleet-owner.html" class="btn btn-outline btn-small">Fleet dashboard</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet options -->
+    <section class="py-16 px-4 bg-neutral-50" aria-labelledby="fleet-options">
+      <div class="max-w-6xl mx-auto">
+        <h2 id="fleet-options" class="font-display text-2xl sm:text-3xl font-bold mb-8">Fleet Options</h2>
+        <div class="rounded-xl overflow-hidden mb-8 max-w-4xl mx-auto">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&q=80" alt="Mane Logistics fleet — sedans, SUVs, buses" class="w-full h-72 object-cover" />
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=80" alt="Sedan" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">Sedans</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Economy and business class. Ideal for 1–4 passengers, city and short trips.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400&q=80" alt="SUV" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">SUVs</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Spacious and robust. Great for families, terrain, and inter-state travel.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=400&q=80" alt="Luxury car" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">Luxury cars</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Premium vehicles for executives and special occasions.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80" alt="Coaster bus" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">Coaster buses</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Larger capacity for groups, events, and corporate shuttle.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80" alt="Hummer bus" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">Hummer buses</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Premium capacity for events, corporate shuttle, and groups.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col overflow-hidden p-0">
+            <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=400&q=80" alt="Toyota Hiace bus" class="w-full h-32 object-cover" />
+            <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-display font-bold text-lg mb-1">Toyota Hiace buses</h3>
+            <p class="text-[var(--mane-gray)] text-sm flex-1">Reliable Hiace buses for teams and medium to large groups.</p>
+            </div>
+          </div>
+          <div class="card flex flex-col">
+            <p class="text-[var(--mane-gray)] text-sm flex-1 mt-6">All vehicles are verified, insured, and driven by professional drivers. Optional security add-ons available.</p>
+            <a href="book-car.html" class="btn btn-primary mt-4 w-full sm:w-auto">Book a vehicle</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security services -->
+    <section class="py-16 px-4 bg-[var(--mane-black-soft)] text-white" aria-labelledby="security">
+      <div class="max-w-6xl mx-auto">
+        <div class="rounded-xl overflow-hidden mb-8 max-w-4xl mx-auto">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&q=80" alt="Security services — escort, event security" class="w-full h-56 object-cover opacity-90" />
+        </div>
+        <h2 id="security" class="font-display text-2xl sm:text-3xl font-bold mb-4">Security Services</h2>
+        <p class="text-neutral-400 mb-8">Optional add-ons for car hire or standalone deployment. Vetted personnel and full compliance.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card card-dark border border-neutral-700">
+            <h3 class="font-display font-bold text-[var(--mane-red)] mb-2">Armed escort</h3>
+            <p class="text-neutral-400 text-sm">Trained security for high-value or high-risk movements. Can be combined with your hire.</p>
+          </article>
+          <article class="card card-dark border border-neutral-700">
+            <h3 class="font-display font-bold text-[var(--mane-red)] mb-2">Professional bouncers</h3>
+            <p class="text-neutral-400 text-sm">Venue and event security. Crowd control and access management.</p>
+          </article>
+          <article class="card card-dark border border-neutral-700">
+            <h3 class="font-display font-bold text-[var(--mane-red)] mb-2">Close protection officers</h3>
+            <p class="text-neutral-400 text-sm">Personal protection for executives and VIPs. Discreet and professional.</p>
+          </article>
+          <article class="card card-dark border border-neutral-700">
+            <h3 class="font-display font-bold text-[var(--mane-red)] mb-2">Event security</h3>
+            <p class="text-neutral-400 text-sm">Full event security packages. Conferences, weddings, and large gatherings.</p>
+          </article>
+        </div>
+        <p class="text-neutral-500 text-sm mt-6">Security personnel are vetted and licensed. Add security to your booking or contact us for standalone deployment.</p>
+        <a href="book-car.html" class="btn btn-primary mt-4">Book car + security</a>
+      </div>
+    </section>
+
+    <!-- Coverage reminder -->
+    <section class="py-12 px-4 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="text-[var(--mane-gray)]">Available across major cities in Nigeria — Lagos, Abuja, Port Harcourt, Ibadan, Benin, Uyo, Calabar, Enugu, Owerri.</p>
+        <a href="book-car.html" class="btn btn-primary mt-6">Book a car</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap justify-between gap-8 mb-8">
+        <div>
+          <span class="footer-brand text-lg">Mane Group</span>
+          <p class="text-sm text-neutral-500 mt-1">Mobility & Logistics — Nigeria</p>
+        </div>
+        <div class="flex flex-wrap gap-8">
+          <div>
+            <h4 class="font-display font-bold text-white mb-2">Mane Logistics</h4>
+            <ul class="space-y-1 text-sm">
+              <li><a href="services.html">Services</a></li>
+              <li><a href="book-car.html">Book a Car</a></li>
+              <li><a href="register-car.html">Register Your Car</a></li>
+              <li><a href="fleet-owner.html">Fleet Dashboard</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-white mb-2">Mane Delivery</h4>
+            <ul class="space-y-1 text-sm">
+              <li><a href="delivery/">Send a parcel</a></li>
+              <li><a href="delivery/rider.html">Rider app</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="text-sm text-neutral-500 border-t border-neutral-800 pt-6">© Mane Group. Available across major cities in Nigeria.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+  </script>
+</body>
+</html>

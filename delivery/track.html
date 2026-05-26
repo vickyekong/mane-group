@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Track your Mane Delivery in real time. See rider location and ETA." />
+  <title>Track your delivery | Mane Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header delivery-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a class="brand" href="../index.html">
+        <span class="brand-text">Mane Delivery<span class="brand-tagline">On-demand delivery</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="index.html">Send</a>
+        <a href="track.html" aria-current="page">Track</a>
+        <a class="btn btn-ghost btn-small" href="rider.html">Rider app</a>
+        <a class="btn btn-primary btn-small" href="../index.html">Mane Logistics</a>
+      </nav>
+      <button type="button" class="md:hidden p-2 text-white" aria-label="Open menu" data-nav-toggle>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="relative py-8 px-4 bg-[var(--mane-black)] text-white overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1578575437130-527eed348bab?w=1920&q=80" alt="Track your delivery" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+      <div class="relative max-w-4xl mx-auto z-10">
+        <p class="eyebrow text-[var(--mane-red)] mb-2">Live tracking</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold">Your delivery</h1>
+        <p class="text-neutral-400 mt-2">See your rider in real time. ETA and in-app contact below.</p>
+      </div>
+    </section>
+
+    <section class="py-8 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Rider & details -->
+          <div class="lg:col-span-1 space-y-6">
+            <div class="card">
+              <h2 class="font-display font-bold text-lg mb-4">Your rider</h2>
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[var(--mane-red)]/20 flex items-center justify-center text-xl font-display font-bold text-[var(--mane-red)]" id="rider-initial">K</div>
+                <div>
+                  <p class="font-display font-bold" id="rider-name">Kolawole Adeyinka</p>
+                  <p class="text-sm text-[var(--mane-gray)]" id="rider-vehicle">Bike · #RD-4821</p>
+                  <div class="flex gap-2 mt-2">
+                    <a href="tel:08031234567" class="btn btn-primary btn-small">Call</a>
+                    <button type="button" class="btn btn-outline btn-small">Chat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h2 class="font-display font-bold text-lg mb-4">Trip details</h2>
+              <p class="text-sm text-[var(--mane-gray)]">Pickup</p>
+              <p class="font-bold" id="pickup-display">Uyo, Akwa Ibom</p>
+              <p class="text-sm text-[var(--mane-gray)] mt-3">Delivery</p>
+              <p class="font-bold" id="delivery-display">Eket, Akwa Ibom</p>
+              <p class="text-sm text-[var(--mane-gray)] mt-3">Status</p>
+              <p><span class="badge badge-picked-up" id="status-badge">Picked up</span></p>
+            </div>
+            <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30">
+              <p class="text-sm text-[var(--mane-gray)]">Estimated arrival</p>
+              <p class="font-display font-bold text-xl" id="eta">~15 min</p>
+            </div>
+          </div>
+          <!-- Map -->
+          <div class="lg:col-span-2">
+            <div class="card p-0 overflow-hidden">
+              <div id="map" class="min-h-[320px] w-full rounded-b-lg" aria-label="Live map: pickup, delivery, and rider"></div>
+            </div>
+          </div>
+          <!-- Payment -->
+          <div class="lg:col-span-2 mt-6">
+            <div class="card bg-[var(--mane-red)]/10 border border-[var(--mane-red)]/30" id="delivery-payment-card">
+              <h2 class="font-display font-bold text-lg mb-2">Pay for delivery</h2>
+              <p class="text-[var(--mane-gray)] mb-4">Pay with card, bank transfer, or USSD. Secured by Paystack.</p>
+              <p class="text-2xl font-bold mb-4" id="delivery-pay-amount">₦2,500</p>
+              <button type="button" class="btn btn-primary" id="delivery-pay-btn">Pay now</button>
+            </div>
+            <div class="card border border-[var(--mane-success)]/50 bg-[var(--mane-success)]/10 hidden" id="delivery-payment-success">
+              <p class="font-display font-bold text-[var(--mane-success)]">Payment successful</p>
+              <p class="text-sm text-[var(--mane-gray)] mt-1">Your rider is on the way. Track above.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="index.html" class="btn btn-outline">Send another parcel</a>
+          <a href="../index.html" class="btn btn-ghost">Mane Group</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <p class="text-sm text-neutral-500">© Mane Group · Mane Delivery. Available in Akwa Ibom.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <script src="../js/paystack-config.js"></script>
+  <script src="../js/maps.js"></script>
+  <script src="../js/paystack.js"></script>
+  <script>
+    document.querySelector('[data-nav-toggle]')?.addEventListener('click', function() {
+      const nav = document.querySelector('.site-header nav');
+      nav?.classList.toggle('hidden');
+      nav?.classList.toggle('flex');
+    });
+    var params = new URLSearchParams(window.location.search);
+    var pickup = params.get('pickup') || 'Uyo, Akwa Ibom';
+    var delivery = params.get('delivery') || 'Eket, Akwa Ibom';
+    var amount = parseInt(params.get('amount'), 10) || 2500;
+    var email = params.get('email') || 'customer@manegroup.com';
+    document.getElementById('pickup-display').textContent = pickup;
+    document.getElementById('delivery-display').textContent = delivery;
+    document.getElementById('delivery-pay-amount').textContent = '₦' + amount.toLocaleString();
+    document.getElementById('delivery-pay-btn').textContent = 'Pay ₦' + amount.toLocaleString();
+
+    if (window.ManeMaps && document.getElementById('map')) {
+      var center = ManeMaps.getCityCenter('uyo');
+      var map = ManeMaps.initMap('map', { center: [center.lat, center.lng], zoom: 13 });
+      ManeMaps.addMarker(map, center.lat, center.lng, { icon: 'pickup' });
+      var deliveryPos = ManeMaps.offsetCoord(center.lat, center.lng, 500, 400);
+      ManeMaps.addMarker(map, deliveryPos[0], deliveryPos[1], { icon: 'delivery' });
+      var riderPos = ManeMaps.offsetCoord(center.lat, center.lng, 200, 200);
+      ManeMaps.addMarker(map, riderPos[0], riderPos[1], { icon: 'rider' });
+    }
+
+    document.getElementById('delivery-pay-btn').addEventListener('click', function() {
+      ManePaystack.payNaira(amount, email, 'MANE-DEL-' + Date.now(), function() {
+        document.getElementById('delivery-payment-card').classList.add('hidden');
+        document.getElementById('delivery-payment-success').classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
