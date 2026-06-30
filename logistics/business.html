@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Logistics | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Business</span><span class="brand-sub">Corporate logistics</span></div></a>
+      <nav class="site-nav"><a href="index.html">Book</a><a href="business.html" aria-current="page">Business</a></nav>
+      <div class="nav-cta"><a href="../auth/login.html" class="btn btn-primary btn-sm">Corporate login</a></div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="page-hero-inner mb-6" style="text-align:left;max-width:100%">
+        <h1 class="font-display">Corporate delivery accounts</h1>
+        <p class="text-muted">Bulk deliveries, invoicing, delivery history, and team permissions.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Deliveries this month</div><div class="value">248</div></div>
+        <div class="stat-card"><div class="label">Active team members</div><div class="value">12</div></div>
+        <div class="stat-card"><div class="label">On-time rate</div><div class="value" style="color:var(--green-bright)">96%</div></div>
+        <div class="stat-card"><div class="label">Spend (MTD)</div><div class="value" style="color:var(--red)">₦1.2M</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="font-display mb-4">Request corporate account</h3>
+          <form id="biz-form">
+            <div class="form-group"><label>Company name</label><input required placeholder="Acme Ltd" /></div>
+            <div class="form-group"><label>Work email</label><input type="email" required /></div>
+            <div class="form-group"><label>Monthly volume (est.)</label><select><option>1–50 deliveries</option><option>51–200</option><option>200+</option></select></div>
+            <button type="submit" class="btn btn-primary">Apply</button>
+          </form>
+        </div>
+        <div class="card card-table">
+          <h3 class="font-display mb-4" style="padding:1rem 1rem 0">Recent deliveries</h3>
+          <table><thead><tr><th>ID</th><th>Route</th><th>Status</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>#BL-901</td><td>Ikeja → Apapa</td><td><span class="badge badge-delivered">Delivered</span></td><td>₦8,200</td></tr>
+            <tr><td>#BL-900</td><td>VI → Ajah</td><td><span class="badge badge-on-trip">In transit</span></td><td>₦4,500</td></tr>
+            <tr><td>#BL-899</td><td>Lekki → Ikoyi</td><td><span class="badge badge-delivered">Delivered</span></td><td>₦3,800</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="card mt-4">
+        <h3 class="font-display mb-3">Reports & invoices</h3>
+        <p class="text-muted mb-4" style="font-size:0.9rem">Download monthly statements, VAT invoices, and delivery analytics.</p>
+        <button class="btn btn-outline btn-sm">Export CSV</button>
+        <button class="btn btn-outline btn-sm">Download invoice (PDF)</button>
+      </div>
+    </div>
+  </main>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    document.getElementById('biz-form').onsubmit = function (e) {
+      e.preventDefault();
+      ManeApp.addNotification('Corporate account application received. We will contact you within 24h.', 'account');
+      alert('Application submitted.');
+    };
+  </script>
+</body>
+</html>

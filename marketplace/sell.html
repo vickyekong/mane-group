@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sell a Car | Mane Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Sell on Mane</span></div></a>
+      <a href="index.html" class="btn btn-ghost btn-sm">Browse</a>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container form-narrow">
+      <form id="sell-form" class="form-stack">
+        <div class="card">
+          <span class="step-label">STEP 01</span>
+          <h2 class="font-display mb-4">Vehicle details</h2>
+          <div class="grid-2">
+            <div class="form-group"><label>Brand</label><input required id="brand" /></div>
+            <div class="form-group"><label>Model</label><input required id="model" /></div>
+            <div class="form-group"><label>Year</label><input type="number" required min="1995" max="2026" /></div>
+            <div class="form-group"><label>Price (₦)</label><input type="number" required /></div>
+            <div class="form-group"><label>Mileage (km)</label><input type="number" required /></div>
+            <div class="form-group"><label>Fuel type</label><select><option>Petrol</option><option>Diesel</option><option>Hybrid</option></select></div>
+            <div class="form-group"><label>Transmission</label><select><option>Automatic</option><option>Manual</option></select></div>
+            <div class="form-group"><label>Location</label><select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
+          </div>
+        </div>
+        <div class="card">
+          <span class="step-label">STEP 02</span>
+          <h2 class="font-display mb-4">Photos & verification</h2>
+          <div class="form-group"><label>VIN number</label><input placeholder="17-character VIN" required /></div>
+          <div class="form-group"><label>Photos (unlimited)</label><input type="file" accept="image/*" multiple /></div>
+          <div class="form-group"><label>Video walkaround (optional)</label><input type="file" accept="video/*" /></div>
+          <div class="form-group"><label>Proof of ownership</label><input type="file" accept=".pdf,image/*" required /></div>
+        </div>
+        <div class="card">
+          <p class="text-muted mb-4" style="font-size:0.9rem">Listings with completed verification earn the <span class="badge-verified">Verified</span> badge. Featured packages available on <a href="../pricing.html">Pricing</a>.</p>
+          <button type="submit" class="btn btn-primary">Submit listing</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    document.getElementById('sell-form').onsubmit = function (e) {
+      e.preventDefault();
+      ManeApp.addNotification('Listing submitted for verification. Typical review: 24–48 hours.', 'marketplace');
+      alert('Listing submitted! Track status in your owner dashboard.');
+      location.href = '../dashboard/owner.html';
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="site-header"><div class="container site-header-inner">
+    <a class="brand" href="../index.html"><div class="brand-mark">M</div><span class="brand-name">Admin Console</span></a>
+    <button class="btn btn-ghost btn-sm" id="nav-logout-btn">Logout</button>
+  </div></header>
+
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a href="admin.html" class="active">Analytics</a>
+      <a href="#users">Users</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#payments">Payments</a>
+      <a href="#disputes">Disputes</a>
+      <a href="../fleet-admin.html">Legacy admin</a>
+    </aside>
+    <main class="dashboard-main">
+      <h1 class="dashboard-title">Platform administration</h1>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Revenue (today)</div><div class="value" style="color:var(--red)">₦2.1M</div></div>
+        <div class="stat-card"><div class="label">Active users</div><div class="value">1,842</div></div>
+        <div class="stat-card"><div class="label">Active bookings</div><div class="value">34</div></div>
+        <div class="stat-card"><div class="label">Deliveries live</div><div class="value">18</div></div>
+      </div>
+
+      <div class="card mb-4" style="padding:0;overflow:hidden">
+        <div style="padding:1rem;border-bottom:1px solid var(--black-border)"><h3 class="font-display" style="font-size:1rem">Fleet map</h3></div>
+        <div id="admin-map" style="min-height:300px"></div>
+      </div>
+
+      <div data-tabs>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="users">Users</button>
+          <button type="button" class="tab-btn" data-tab="vehicles">Vehicles</button>
+          <button type="button" class="tab-btn" data-tab="bookings">Bookings</button>
+          <button type="button" class="tab-btn" data-tab="disputes">Disputes</button>
+        </div>
+        <div class="tab-panel active card card-table" id="tab-users">
+          <table><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Ade O.</td><td>Customer</td><td><span class="badge badge-available">Active</span></td><td><button class="btn btn-ghost btn-sm">Manage</button></td></tr>
+            <tr><td>Fleet Co.</td><td>Fleet Manager</td><td><span class="badge badge-available">Active</span></td><td><button class="btn btn-ghost btn-sm">Manage</button></td></tr>
+          </tbody></table>
+        </div>
+        <div class="tab-panel card card-table" id="tab-vehicles">
+          <table><thead><tr><th>Vehicle</th><th>Owner</th><th>Verification</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Honda Accord</td><td>Ibrahim M.</td><td><span class="badge badge-on-trip">Pending</span></td><td><button class="btn btn-primary btn-sm">Approve</button><button class="btn btn-outline btn-sm">Reject</button></td></tr>
+          </tbody></table>
+        </div>
+        <div class="tab-panel card card-table" id="tab-bookings">
+          <table><thead><tr><th>ID</th><th>Type</th><th>Customer</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#TR-901</td><td>Car hire</td><td>Chioma E.</td><td><span class="badge badge-on-trip">Active</span></td></tr>
+            <tr><td>#DL-482</td><td>Logistics</td><td>Acme Ltd</td><td><span class="badge badge-picked-up">In transit</span></td></tr>
+          </tbody></table>
+        </div>
+        <div class="tab-panel card" id="tab-disputes">
+          <h3 class="font-display mb-3">Dispute resolution</h3>
+          <p class="text-muted mb-4" style="font-size:0.9rem">#DSP-12 — Customer claims damage on rental. Inspection photos attached.</p>
+          <button class="btn btn-primary btn-sm">Review case</button>
+          <button class="btn btn-outline btn-sm">Release escrow</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/maps.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    ManeApp.requireAuth(['admin']);
+    if (ManeMaps) {
+      var c = ManeMaps.getCityCenter('lagos');
+      var map = ManeMaps.initMap('admin-map', { center: [c.lat, c.lng], zoom: 11 });
+      [[0,0],[300,-200],[-200,300]].forEach(function (o) {
+        var p = ManeMaps.offsetCoord(c.lat, c.lng, o[0], o[1]);
+        ManeMaps.addMarker(map, p[0], p[1], { icon: 'car' });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vehicle Listing | Mane Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Marketplace</span></div></a>
+      <div class="nav-cta"><a href="index.html" class="btn btn-ghost btn-sm">← Browse</a></div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="grid-2" id="listing-detail" style="align-items:start"></div>
+    </div>
+  </main>
+
+  <script src="../js/mane-data.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get('id') || 'L001';
+    var l = ManeData.getListing(id);
+    ManeApp.addRecent(id);
+    if (!l) { document.getElementById('listing-detail').innerHTML = '<p>Listing not found.</p>'; }
+    else {
+      document.title = l.brand + ' ' + l.model + ' | Mane Marketplace';
+      document.getElementById('listing-detail').innerHTML =
+        '<div class="card"><div style="font-size:5rem;text-align:center;padding:2rem;background:var(--black-soft);border-radius:var(--radius-sm)">' + l.emoji + '</div>' +
+        '<div class="mt-4">' + (l.verified ? '<span class="badge-verified">✓ Verified listing</span> ' : '') +
+        '<span class="badge-info">' + l.transmission + '</span></div></div>' +
+        '<div class="card"><h1 class="font-display mb-2">' + l.brand + ' ' + l.model + '</h1>' +
+        '<p class="listing-price mb-4">₦' + l.price.toLocaleString() + '</p>' +
+        '<table><tr><td class="text-muted">Year</td><td>' + l.year + '</td></tr>' +
+        '<tr><td class="text-muted">Mileage</td><td>' + l.mileage.toLocaleString() + ' km</td></tr>' +
+        '<tr><td class="text-muted">Fuel</td><td>' + l.fuel + '</td></tr>' +
+        '<tr><td class="text-muted">Seats</td><td>' + l.seats + '</td></tr>' +
+        '<tr><td class="text-muted">Location</td><td>' + l.location + '</td></tr></table>' +
+        '<div class="flex-wrap mt-6">' +
+        '<a href="../auth/login.html" class="btn btn-primary">Contact seller</a>' +
+        '<button class="btn btn-outline" id="fav-btn">♡ Save</button>' +
+        '<a href="#" class="btn btn-ghost">Financing inquiry</a></div>' +
+        '<p class="text-muted mt-4" style="font-size:0.82rem">VIN verified · Ownership docs checked · Optional physical inspection available.</p></div>';
+      document.getElementById('fav-btn').onclick = function () {
+        var on = ManeApp.toggleFavorite(id);
+        this.textContent = on ? '♥ Saved' : '♡ Save';
+        ManeApp.addNotification(on ? 'Added to favorites.' : 'Removed from favorites.', 'marketplace');
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse verified cars for sale across Nigeria. Advanced filters and AI recommendations." />
+  <title>Car Marketplace | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Marketplace</span><span class="brand-sub">Buy & sell cars</span></div></a>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html" aria-current="page">Browse</a>
+        <a href="sell.html">Sell</a>
+        <a href="recommend.html">AI Match</a>
+      </nav>
+      <div class="nav-cta"><a href="sell.html" class="btn btn-primary btn-sm">List a car</a></div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <h1 class="font-display mb-2">Find your next car</h1>
+      <p class="text-muted mb-6">Verified listings · Advanced filters · Save favorites</p>
+
+      <div class="filter-bar" id="filters">
+        <input type="search" id="q" placeholder="Search brand or model" aria-label="Search" />
+        <select id="location" aria-label="Location">
+          <option value="">All locations</option>
+          <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option>
+        </select>
+        <select id="transmission" aria-label="Transmission">
+          <option value="">Transmission</option>
+          <option>Automatic</option><option>Manual</option>
+        </select>
+        <input type="number" id="max-price" placeholder="Max price ₦" aria-label="Max price" />
+        <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--white-muted)">
+          <input type="checkbox" id="verified-only" /> Verified only
+        </label>
+      </div>
+
+      <div class="listing-grid" id="listing-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p style="font-size:0.78rem;color:#444">© 2025 Mane Group · Marketplace</p></div></footer>
+
+  <script src="../js/mane-data.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    function render() {
+      var opts = {
+        q: document.getElementById('q').value,
+        location: document.getElementById('location').value,
+        transmission: document.getElementById('transmission').value,
+        maxPrice: parseInt(document.getElementById('max-price').value, 10) || 0,
+        verifiedOnly: document.getElementById('verified-only').checked
+      };
+      if (!opts.maxPrice) delete opts.maxPrice;
+      var list = ManeData.filterListings(opts);
+      var grid = document.getElementById('listing-grid');
+      if (!list.length) { grid.innerHTML = '<p class="text-muted">No listings match your filters.</p>'; return; }
+      grid.innerHTML = list.map(function (l) {
+        var badges = (l.verified ? '<span class="badge-verified">✓ Verified</span> ' : '') +
+          (l.featured ? '<span class="badge-featured">Featured</span>' : '');
+        return '<article class="listing-card"><a href="listing.html?id=' + l.id + '">' +
+          '<div class="listing-card-img">' + l.emoji + '</div>' +
+          '<div class="listing-card-body">' +
+          '<div style="margin-bottom:0.5rem">' + badges + '</div>' +
+          '<h3 class="font-display" style="font-size:1rem">' + l.brand + ' ' + l.model + ' (' + l.year + ')</h3>' +
+          '<p class="listing-price">₦' + l.price.toLocaleString() + '</p>' +
+          '<p class="text-muted" style="font-size:0.8rem;margin-top:0.35rem">' + l.mileage.toLocaleString() + ' km · ' + l.location + '</p>' +
+          '</div></a></article>';
+      }).join('');
+    }
+    ['q','location','transmission','max-price','verified-only'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+    render();
+  </script>
+</body>
+</html>

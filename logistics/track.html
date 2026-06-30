@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track Delivery | Mane Logistics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Mane Logistics</span><span class="brand-sub">Live tracking</span></div></a>
+      <nav class="site-nav" id="site-nav"><a href="index.html">Book</a><a href="track.html" aria-current="page">Track</a><a href="rider.html">Rider</a></nav>
+      <div class="nav-cta"><a href="../index.html" class="btn btn-outline btn-sm">← Home</a></div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card">
+            <p class="eyebrow mb-2">Status</p>
+            <p><span class="badge badge-picked-up" id="status-badge">In transit</span></p>
+            <p class="text-muted mt-3" style="font-size:0.85rem">ETA: <strong id="eta" style="color:var(--white)">~18 min</strong></p>
+            <p class="text-muted" style="font-size:0.85rem">Pickup: <span id="pickup-display">—</span></p>
+            <p class="text-muted" style="font-size:0.85rem">Drop-off: <span id="delivery-display">—</span></p>
+          </div>
+          <div class="card">
+            <h3 class="font-display mb-3" style="font-size:1rem">Your rider</h3>
+            <p style="font-weight:600" id="rider-name">Kolawole A.</p>
+            <p class="text-muted" style="font-size:0.85rem">Bike · #RD-4821</p>
+            <div class="flex-wrap mt-3"><a href="tel:08031234567" class="btn btn-primary btn-sm">Call</a><button class="btn btn-outline btn-sm">Chat</button></div>
+          </div>
+          <div class="price-display card" id="pay-card">
+            <p class="price-amount mb-3" id="pay-amount">₦3,500</p>
+            <button type="button" class="btn btn-primary" id="pay-btn">Pay now</button>
+          </div>
+          <div class="card success-card hidden" id="pay-success"><p style="color:var(--green-bright);font-weight:600">Payment successful</p></div>
+          <div class="card mt-4" id="pod-panel">
+            <div class="eyebrow mb-2">Proof of delivery</div>
+            <p class="text-muted mb-3" style="font-size:0.82rem">Signature + photo upload when rider arrives.</p>
+            <div style="background:#111;border-radius:10px;padding:1.5rem;text-align:center;border:1px dashed #333">
+              <p style="font-size:0.8rem;color:#666">📸 Photo · ✍️ Signature · GPS verified</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden"><div id="map"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <script src="../js/paystack-config.js"></script>
+  <script src="../js/paystack.js"></script>
+  <script src="../js/maps.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    var p = new URLSearchParams(location.search);
+    var pickup = p.get('pickup') || 'Victoria Island, Lagos';
+    var delivery = p.get('delivery') || 'Lekki Phase 1, Lagos';
+    var amount = parseInt(p.get('amount'), 10) || 3500;
+    var email = p.get('email') || 'customer@manegroup.com';
+    document.getElementById('pickup-display').textContent = pickup;
+    document.getElementById('delivery-display').textContent = delivery;
+    document.getElementById('pay-amount').textContent = '₦' + amount.toLocaleString();
+    if (ManeMaps) {
+      var c = ManeMaps.getCityCenter('lagos');
+      var map = ManeMaps.initMap('map', { center: [c.lat, c.lng], zoom: 13 });
+      ManeMaps.addMarker(map, c.lat, c.lng, { icon: 'pickup' });
+      var r = ManeMaps.offsetCoord(c.lat, c.lng, 200, 150);
+      ManeMaps.addMarker(map, r[0], r[1], { icon: 'rider' });
+    }
+    document.getElementById('pay-btn').addEventListener('click', function () {
+      ManePaystack.payNaira(amount, email, 'MANE-LOG-' + Date.now(), function () {
+        document.getElementById('pay-card').classList.add('hidden');
+        document.getElementById('pay-success').classList.remove('hidden');
+        ManeApp.addNotification('Delivery payment confirmed. Rider en route.', 'payment');
+      });
+    });
+    setInterval(function () {
+      ManeApp.addNotification('Delivery update: Rider is 2 km away.', 'logistics');
+    }, 60000);
+  </script>
+</body>
+</html>

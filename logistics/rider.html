@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rider App | Mane Logistics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Rider App</span><span class="brand-sub">Logistics driver</span></div></a>
+      <div class="nav-cta"><a href="../dashboard/rider.html" class="btn btn-outline btn-sm">Full dashboard</a></div>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container form-narrow" style="max-width:800px">
+      <div class="card mb-6" style="background:linear-gradient(135deg,#161616,#1c1c1c)">
+        <div class="eyebrow mb-3">Today's earnings</div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+          <div><div class="font-display" style="font-size:1.8rem;font-weight:800">₦12,400</div><div class="text-muted" style="font-size:0.75rem">Today</div></div>
+          <div><div class="font-display" style="font-size:1.8rem;font-weight:800;color:var(--green-bright)">5</div><div class="text-muted" style="font-size:0.75rem">Completed</div></div>
+        </div>
+      </div>
+
+      <div class="card mb-4" id="job-card">
+        <p class="eyebrow mb-2">New job</p>
+        <p><strong>VI → Lekki</strong> · Express · ₦5,500</p>
+        <p class="text-muted mb-4" style="font-size:0.85rem">AI route: 3 stops optimized</p>
+        <div class="flex-wrap">
+          <button class="btn btn-primary" id="accept">Accept</button>
+          <button class="btn btn-outline" id="decline">Decline</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="active-job">
+        <p class="font-display mb-3" style="color:var(--red)">Active delivery</p>
+        <div id="rider-map" style="min-height:200px;margin-bottom:1rem"></div>
+        <input type="file" accept="image/*" capture="environment" id="pod-photo" class="hidden" />
+        <button class="btn btn-outline-red mb-3" id="upload-pod">📷 Upload proof of delivery</button>
+        <button class="btn btn-primary hidden" id="complete">Mark delivered</button>
+      </div>
+
+      <div class="card mt-4">
+        <h3 class="font-display mb-3" style="font-size:1rem">AI route optimization</h3>
+        <p class="text-muted mb-3" style="font-size:0.85rem" id="ai-route">Tap to get traffic-aware route for your next multi-stop run.</p>
+        <button class="btn btn-outline btn-sm" id="ai-btn">Optimize my route</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/maps.js"></script>
+  <script src="../js/mane-data.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    document.getElementById('accept').onclick = function () {
+      document.getElementById('job-card').classList.add('hidden');
+      document.getElementById('active-job').classList.remove('hidden');
+      var c = ManeMaps.getCityCenter('lagos');
+      ManeMaps.initMap('rider-map', { center: [c.lat, c.lng], zoom: 13 });
+    };
+    document.getElementById('upload-pod').onclick = function () { document.getElementById('pod-photo').click(); };
+    document.getElementById('pod-photo').onchange = function () {
+      document.getElementById('complete').classList.remove('hidden');
+      ManeApp.addNotification('Photo proof uploaded — GPS stamped.', 'logistics');
+    };
+    document.getElementById('complete').onclick = function () {
+      ManeApp.addNotification('Delivery completed. Payment released.', 'payment');
+      alert('Delivery marked complete.');
+    };
+    document.getElementById('ai-btn').onclick = function () {
+      document.getElementById('ai-route').textContent = ManeData.optimizeRoute(['Hub', 'Stop A', 'Stop B', 'Stop C']).join(' → ');
+    };
+  </script>
+</body>
+</html>

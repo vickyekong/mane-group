@@ -1,61 +1,65 @@
-# Mane Group — Digital Ecosystem
+# Mane Group — Mobility Ecosystem
 
-A high-end, scalable digital ecosystem for **Mane Group**, a mobility and logistics company operating across Nigeria.
+A premium digital ecosystem for **Mane Group** combining **logistics**, **car hire**, and a **car listing marketplace** across Nigeria.
 
-## Structure
+Built on the existing static HTML/CSS/JS architecture — extended, not rebuilt. Dark theme (Syne + Plus Jakarta Sans), Paystack payments, Leaflet maps.
 
-- **Mane Logistics** (public website) — Car hire, fleet marketplace, fleet tracking
-- **Mane Delivery** (web app) — On-demand parcel and goods delivery with live tracking
+## Modules
 
-Design: premium, trust-driven, black/white/gold. Tailored for the Nigerian market.
+| Module | Path | Features |
+|--------|------|----------|
+| **Logistics** | `logistics/` | Instant/scheduled booking, live tracking, proof of delivery, AI route preview, corporate accounts |
+| **Car Hire** | `book-car.html`, `book-confirmation.html` | Hourly–monthly rental, chauffeur/self-drive, calendar availability, ID verification UI, digital inspection |
+| **Marketplace** | `marketplace/` | Browse/sell, filters, verified badges, AI recommendations, favorites |
 
-## Contents
+## User roles & dashboards
 
-### Mane Logistics (Website)
+Sign in at `auth/login.html` (demo mode — pick a role, any password).
 
-| Page | Description |
-|------|-------------|
-| [index.html](index.html) | Homepage — hero, How It Works (hire / owner / business), services overview, coverage, trust |
-| [services.html](services.html) | Car hire services, fleet options (Sedans, SUVs, Luxury, Coaster, Hummer buses, Toyota Hiace buses), security services |
-| [register-car.html](register-car.html) | Car registration portal for owners (details, documents, driver option) |
-| [book-car.html](book-car.html) | Car hiring flow — city, car type, duration, add-ons, estimated price |
-| [book-confirmation.html](book-confirmation.html) | Post-booking — assigned driver, car details, live tracking placeholder |
-| [fleet-owner.html](fleet-owner.html) | Owner dashboard — map, vehicle status, earnings, booking history |
-| [fleet-admin.html](fleet-admin.html) | Mane admin — all cars on map, active trips, approve/reject vehicles, revenue, deploy security |
+| Role | Dashboard |
+|------|-----------|
+| Customer | `dashboard/customer.html` |
+| Car Owner | `dashboard/owner.html` |
+| Rider / Driver | `dashboard/rider.html` |
+| Fleet Manager | `dashboard/fleet-manager.html` |
+| Agent / Broker | `dashboard/agent.html` |
+| Administrator | `dashboard/admin.html` |
 
-### Mane Delivery (Web App)
+Legacy pages `fleet-owner.html` and `fleet-admin.html` remain linked from dashboards.
 
-| Page | Description |
-|------|-------------|
-| [delivery/index.html](delivery/index.html) | Customer — pickup/delivery location, type (Bike/Car/Van), estimated price, request rider |
-| [delivery/track.html](delivery/track.html) | Live tracking — rider info, ETA, map placeholder, call/chat |
-| [delivery/rider.html](delivery/rider.html) | Rider app — receive requests, accept/decline, map, Mark Picked Up / Mark Delivered |
-| [delivery/admin.html](delivery/admin.html) | Delivery admin — active riders, deliveries, failed/cancelled, earnings per rider |
+## Shared JavaScript
 
-## Coverage (stated on site)
+| File | Purpose |
+|------|---------|
+| `js/mane-app.js` | Auth session (localStorage), notifications, favorites, tabs, shell UI |
+| `js/mane-data.js` | Mock listings & delivery pricing (replace with API) |
+| `js/car-hire-rates.js` | Live car hire pricing |
+| `js/maps.js` | Leaflet map helpers |
+| `js/paystack.js` | Paystack inline payments |
 
-- **Mane Logistics**: Lagos, Abuja, Port Harcourt, Ibadan, Benin, Uyo, Calabar, Enugu, Owerri.
-- **Mane Delivery**: Akwa Ibom only (Uyo, Eket, Ikot Ekpene, Oron, and across the state).
+## Production roadmap
 
-## Tech notes
+The UI demonstrates full ecosystem flows. For production, connect:
 
-- **Stack**: Static HTML + [Tailwind CSS](https://tailwindcss.com) (CDN) + vanilla JS. No build step.
-- **Maps**: [Leaflet](https://leafletjs.com) + OpenStreetMap — real maps on all tracking/dashboard pages. No API key required. For production you can swap to Google Maps (tracking, routing) if needed.
-- **Payments**: [Paystack](https://paystack.com) inline popup — car hire (book-confirmation) and delivery (track) both have “Pay now” with card/bank/USSD. **Set your key** in `js/paystack-config.js`: replace `pk_test_xxxxxxxx` with your Paystack public key from [dashboard.paystack.com](https://dashboard.paystack.com).
-- **Car hire rates**: Live/launch-ready pricing in `js/car-hire-rates.js`. Rates **vary by city** (Lagos, Abuja, PH, Ibadan, etc.), car type (standard/SUV/luxury/bus), duration (4h/8h/24h), within-state vs out-of-state, plus security/bouncer add-ons. **Overtime** is ₦5,000/hour (configurable). Edit `RATES_BY_CITY`, `CAR_MULTIPLIER`, `ADDONS`, `OVERTIME_PER_HOUR` for your launch.
-- **Backend / real-time**: Not included. For production: Firebase or AWS + WebSockets for live GPS.
+- **Auth**: OAuth2 / JWT API with MFA and role-based access control
+- **Database**: PostgreSQL or Supabase for users, bookings, listings, deliveries
+- **Real-time**: WebSockets for live GPS and status updates
+- **Notifications**: SendGrid (email), Termii/Twilio (SMS), WhatsApp Business API
+- **AI routes**: Google Routes API or Mapbox Optimization API
+- **Inspection**: S3/Cloudinary for 360° media + damage ML pipeline
 
 ## Run locally
-
-Open `index.html` in a browser, or use a local server:
 
 ```bash
 cd mane-group
 npx serve .
-# or: python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:3000` (or `http://localhost:8000`).
+Open `http://localhost:3000` — start at `index.html`.
+
+## Paystack
+
+Set your public key in `js/paystack-config.js`.
 
 ## License
 

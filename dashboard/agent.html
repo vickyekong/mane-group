@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Dashboard | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="dashboard-layout" style="min-height:100vh">
+    <aside class="dashboard-sidebar">
+      <a href="agent.html" class="active">Commissions</a>
+      <a href="../marketplace/index.html">Listings</a>
+      <a href="#clients">Clients</a>
+    </aside>
+    <main class="dashboard-main">
+      <h1 class="dashboard-title">Agent / broker</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Commission (MTD)</div><div class="value" style="color:var(--red)">₦340k</div></div>
+        <div class="stat-card"><div class="label">Deals closed</div><div class="value">7</div></div>
+        <div class="stat-card"><div class="label">Active leads</div><div class="value">12</div></div>
+        <div class="stat-card"><div class="label">Featured slots</div><div class="value">3</div></div>
+      </div>
+      <div class="card" id="clients">
+        <h3 class="font-display mb-4">Recent deals</h3>
+        <table><thead><tr><th>Client</th><th>Vehicle</th><th>Type</th><th>Commission</th></tr></thead>
+        <tbody>
+          <tr><td>Olu Enterprises</td><td>Hiace 2020</td><td>Sale</td><td>₦120,000</td></tr>
+          <tr><td>Mrs. Adebayo</td><td>Camry hire</td><td>Rental</td><td>₦15,000</td></tr>
+        </tbody></table>
+      </div>
+    </main>
+  </div>
+  <script src="../js/mane-app.js"></script>
+  <script>ManeApp.requireAuth(['agent']);</script>
+</body>
+</html>

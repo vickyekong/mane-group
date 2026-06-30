@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rider Dashboard | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container site-header-inner">
+    <a class="brand" href="../index.html"><div class="brand-mark">M</div><span class="brand-name">Rider Dashboard</span></a>
+    <a href="../logistics/rider.html" class="btn btn-primary btn-sm">Open rider app</a>
+  </div></header>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a href="rider.html" class="active">Jobs</a>
+      <a href="#earnings">Earnings</a>
+      <a href="#routes">AI routes</a>
+    </aside>
+    <main class="dashboard-main">
+      <h1 class="dashboard-title">Driver / rider hub</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Today's trips</div><div class="value">5</div></div>
+        <div class="stat-card"><div class="label">Today's earnings</div><div class="value">₦12,400</div></div>
+        <div class="stat-card"><div class="label">Rating</div><div class="value" style="color:var(--gold-light)">4.9★</div></div>
+        <div class="stat-card"><div class="label">Completion rate</div><div class="value" style="color:var(--green-bright)">98%</div></div>
+      </div>
+      <div class="card"><p class="text-muted">Accept logistics jobs, upload proof of delivery, and use AI route optimization.</p>
+        <a href="../logistics/rider.html" class="btn btn-primary mt-4">Go to active jobs</a></div>
+    </main>
+  </div>
+  <script src="../js/mane-app.js"></script>
+  <script>ManeApp.requireAuth(['rider']);</script>
+</body>
+</html>

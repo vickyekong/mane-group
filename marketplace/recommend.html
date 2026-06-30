@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Car Match | Mane Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">AI Match</span></div></a>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <h1 class="font-display mb-2">Find cars that fit you</h1>
+      <p class="text-muted mb-6">Tell us your budget and needs — we'll recommend verified listings.</p>
+      <div class="card mb-6" style="max-width:560px">
+        <form id="match-form">
+          <div class="form-group"><label>Budget (max ₦)</label><input type="number" id="budget" value="15000000" required /></div>
+          <div class="form-group"><label>Preferred type</label>
+            <select id="car-type"><option value="">Any</option><option value="sedan">Sedan</option><option value="suv">SUV / 7-seater</option></select>
+          </div>
+          <div class="form-group"><label>Intended use</label>
+            <select id="use"><option value="">Any</option><option value="daily">Daily commute</option><option value="family">Family</option><option value="executive">Executive</option><option value="commercial">Commercial</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary">Get recommendations</button>
+        </form>
+      </div>
+      <div class="listing-grid" id="results"></div>
+    </div>
+  </main>
+  <script src="../js/mane-data.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    document.getElementById('match-form').onsubmit = function (e) {
+      e.preventDefault();
+      var recs = ManeData.recommendVehicles(
+        parseInt(document.getElementById('budget').value, 10),
+        document.getElementById('car-type').value,
+        document.getElementById('use').value
+      );
+      document.getElementById('results').innerHTML = recs.map(function (l) {
+        return '<article class="listing-card"><a href="listing.html?id=' + l.id + '"><div class="listing-card-img">' + l.emoji + '</div><div class="listing-card-body"><h3 class="font-display">' + l.brand + ' ' + l.model + '</h3><p class="listing-price">₦' + l.price.toLocaleString() + '</p><p class="text-muted" style="font-size:0.8rem">Match score: ' + (85 + Math.floor(Math.random() * 12)) + '%</p></div></a></article>';
+      }).join('') || '<p class="text-muted">No matches — try a higher budget.</p>';
+    };
+  </script>
+</body>
+</html>

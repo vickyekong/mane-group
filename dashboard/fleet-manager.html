@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fleet Manager | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="dashboard-layout" style="min-height:100vh">
+    <aside class="dashboard-sidebar">
+      <a href="fleet-manager.html" class="active">Utilization</a>
+      <a href="../logistics/business.html">Corporate logistics</a>
+      <a href="../fleet-owner.html">Owner view</a>
+      <a href="#subscriptions">Subscriptions</a>
+    </aside>
+    <main class="dashboard-main">
+      <h1 class="dashboard-title">Fleet manager</h1>
+      <p class="text-muted mb-6">Corporate fleet utilization, driver assignments, and subscription billing.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Fleet size</div><div class="value">24</div></div>
+        <div class="stat-card"><div class="label">Utilization</div><div class="value" style="color:var(--green-bright)">78%</div></div>
+        <div class="stat-card"><div class="label">Active trips</div><div class="value">9</div></div>
+        <div class="stat-card"><div class="label">Monthly sub</div><div class="value">₦450k</div></div>
+      </div>
+      <div class="card" id="subscriptions">
+        <h3 class="font-display mb-3">Corporate fleet subscription</h3>
+        <p class="text-muted mb-4">Manage billing, add vehicles, and assign drivers. <a href="../pricing.html">Upgrade plan</a></p>
+        <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+        <p class="text-muted mt-2" style="font-size:0.8rem">78% of included trip hours used this cycle</p>
+      </div>
+    </main>
+  </div>
+  <script src="../js/mane-app.js"></script>
+  <script>ManeApp.requireAuth(['fleet_manager']);</script>
+</body>
+</html>

@@ -19,18 +19,18 @@
         <div class="brand-mark">M</div>
         <div class="brand-text-wrap">
           <span class="brand-name">Mane Group</span>
-          <span class="brand-sub">Mobility & Logistics</span>
+          <span class="brand-sub">Mobility Ecosystem</span>
         </div>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="book-car.html" aria-current="page">Book a Car</a>
-        <a href="register-car.html">List Your Car</a>
-        <a href="fleet-owner.html">Fleet</a>
+        <a href="logistics/index.html">Logistics</a>
+        <a href="book-car.html" aria-current="page">Car Hire</a>
+        <a href="marketplace/index.html">Marketplace</a>
+        <a href="pricing.html">Pricing</a>
       </nav>
       <div class="nav-cta">
-        <a href="delivery/" class="btn btn-primary btn-sm">Send a Parcel</a>
+        <a href="book-car.html" class="btn btn-primary btn-sm">Book a Car</a>
       </div>
       <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('site-nav').classList.toggle('open')">☰</button>
     </div>
@@ -41,7 +41,7 @@
       <div class="container page-hero-inner">
         <p class="eyebrow mb-2">Mane Logistics</p>
         <h1 class="font-display">Book a Car</h1>
-        <p class="text-muted">All cars come with a professional driver. Optional security add-ons available.</p>
+        <p class="text-muted">Rent by hour, day, week, or month. Chauffeur or self-drive. ID verification and digital inspection included.</p>
       </div>
     </section>
 
@@ -70,6 +70,23 @@
 
           <div class="card">
             <span class="step-label">STEP 02</span>
+            <h2 class="font-display mb-4" style="font-size:1.1rem">Drive mode</h2>
+            <div class="choice-card-grid choice-card-grid-2" role="group">
+              <label class="choice-card">
+                <input type="radio" name="drive_mode" value="chauffeur" checked />
+                <span class="font-display" style="font-weight:700;display:block">Chauffeur</span>
+                <span class="text-muted" style="font-size:0.85rem">Professional driver included — most popular.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="drive_mode" value="self_drive" />
+                <span class="font-display" style="font-weight:700;display:block">Self-drive</span>
+                <span class="text-muted" style="font-size:0.85rem">Drive yourself. Valid license + ID verification required.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="step-label">STEP 03</span>
             <h2 class="font-display mb-4" style="font-size:1.1rem">Trip plan</h2>
             <p class="text-muted mb-4" style="font-size:0.9rem">Choose whether you're travelling within one state or across states.</p>
             <div class="choice-card-grid choice-card-grid-2" role="group" aria-labelledby="trip-plan-label">
@@ -88,7 +105,7 @@
           </div>
 
           <div class="card">
-            <span class="step-label">STEP 03</span>
+            <span class="step-label">STEP 04</span>
             <h2 class="font-display mb-4" style="font-size:1.1rem">Car type</h2>
             <div class="choice-card-grid choice-card-grid-2" role="group" aria-labelledby="car-type-label">
               <span id="car-type-label" class="sr-only">Choose car type</span>
@@ -116,9 +133,23 @@
           </div>
 
           <div class="card">
-            <span class="step-label">STEP 04</span>
-            <h2 class="font-display mb-4" style="font-size:1.1rem">Duration</h2>
-            <p class="text-muted mb-4" style="font-size:0.9rem">Rates vary by city. Shown below for your selected city and car type.</p>
+            <span class="step-label">STEP 05</span>
+            <h2 class="font-display mb-4" style="font-size:1.1rem">Duration & calendar</h2>
+            <p class="text-muted mb-4" style="font-size:0.9rem">Hourly, daily, weekly, or monthly. Select dates for real-time availability.</p>
+            <div class="form-group">
+              <label for="rental-period">Rental period</label>
+              <select id="rental-period" name="rental_period">
+                <option value="hourly">Hourly (4h / 8h / 24h below)</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="form-group grid-2" style="gap:1rem">
+              <div><label for="start-date">Start date</label><input type="date" id="start-date" name="start_date" /></div>
+              <div><label for="end-date">End date</label><input type="date" id="end-date" name="end_date" /></div>
+            </div>
+            <p class="text-muted mb-3" style="font-size:0.8rem">Green = available · Grey = booked</p>
+            <div class="calendar-grid mb-4" id="availability-calendar" aria-hidden="true"></div>
             <div class="choice-card-grid choice-card-grid-3" role="group" aria-labelledby="duration-label">
               <span id="duration-label" class="sr-only">Choose duration</span>
               <label class="choice-card text-center">
@@ -146,7 +177,7 @@
           </div>
 
           <div class="card">
-            <span class="step-label">STEP 05</span>
+            <span class="step-label">STEP 06</span>
             <h2 class="font-display mb-4" style="font-size:1.1rem">Optional add-ons</h2>
             <p class="text-muted mb-4" style="font-size:0.9rem">Security is optional. All hires include a professional driver.</p>
             <div class="choice-card-grid choice-card-grid-2" role="group" aria-labelledby="addons-label">
@@ -172,12 +203,17 @@
           </div>
 
           <div class="card">
-            <span class="step-label">STEP 06</span>
+            <span class="step-label">STEP 07</span>
             <h2 class="font-display mb-4" style="font-size:1rem">Your email (for payment)</h2>
             <div class="form-group">
               <label for="email">Email</label>
               <input type="email" id="email" name="email" required placeholder="you@example.com" />
             </div>
+          </div>
+
+          <div class="card">
+            <h3 class="font-display mb-2" style="font-size:1rem">Digital vehicle inspection</h3>
+            <p class="text-muted" style="font-size:0.85rem">360° photo/video capture at pickup and return. Automated damage comparison report generated for your booking.</p>
           </div>
 
           <div class="trust-chips" style="justify-content:flex-start">
@@ -197,32 +233,24 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr repeat(2,auto);gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem">
+      <div style="display:grid;grid-template-columns:1fr auto;gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem">
         <div>
           <div class="footer-brand">Mane Group</div>
-          <p style="font-size:0.82rem;color:#666;margin-top:0.4rem;max-width:220px">
-            Premium mobility and logistics across Nigeria. Trusted by thousands.
+          <p style="font-size:0.82rem;color:#666;margin-top:0.4rem;max-width:280px">
+            Premium car hire and fleet marketplace across Nigeria. Trusted by thousands.
           </p>
           <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap">
-            <span class="trust-chip">🔒 Escrow protected</span>
+            <span class="trust-chip">🔒 Secure payments</span>
             <span class="trust-chip">✓ Verified drivers</span>
           </div>
         </div>
         <div>
-          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Logistics</p>
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Platform</p>
           <div style="display:flex;flex-direction:column;gap:0.5rem">
             <a href="services.html">Services</a>
             <a href="book-car.html">Book a Car</a>
             <a href="register-car.html">List Your Car</a>
             <a href="fleet-owner.html">Fleet Dashboard</a>
-          </div>
-        </div>
-        <div>
-          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#666;margin-bottom:0.75rem">Delivery</p>
-          <div style="display:flex;flex-direction:column;gap:0.5rem">
-            <a href="delivery/">Send a Parcel</a>
-            <a href="delivery/track.html">Track Delivery</a>
-            <a href="delivery/rider.html">Rider App</a>
           </div>
         </div>
       </div>
@@ -234,7 +262,19 @@
   </footer>
 
   <script src="js/car-hire-rates.js"></script>
+  <script src="js/mane-app.js"></script>
   <script>
+(function () {
+  var cal = document.getElementById('availability-calendar');
+  if (cal) {
+    for (var d = 1; d <= 14; d++) {
+      var el = document.createElement('div');
+      el.className = 'calendar-day' + (Math.random() > 0.25 ? ' available' : ' booked');
+      el.textContent = d;
+      cal.appendChild(el);
+    }
+  }
+})();
 function getBookingOptions() {
   var city = document.querySelector('#city')?.value || 'lagos';
   var carType = document.querySelector('input[name="car_type"]:checked')?.value || 'standard';
@@ -286,23 +326,6 @@ document.querySelectorAll('input[name="car_type"], input[name="duration"], input
   i.addEventListener('change', refreshAll);
 });
 refreshAll();
-document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
-  document.getElementById('site-nav')?.classList.toggle('open');
-});
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.card').forEach(card => {
-  card.style.opacity = '0';
-  card.style.transform = 'translateY(16px)';
-  card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-  observer.observe(card);
-});
   </script>
 </body>
 </html>

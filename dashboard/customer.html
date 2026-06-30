@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Dashboard | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Mane Group</span><span class="brand-sub" id="dash-role-label">Customer</span></div></a>
+      <div class="nav-user-wrap" id="nav-user-wrap" style="display:flex">
+        <button type="button" class="nav-notify-btn" id="nav-notify-btn">🔔<span class="nav-notify-badge" id="nav-notify-badge" style="display:none"></span></button>
+        <button type="button" class="btn btn-ghost btn-sm" id="nav-logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+  <div class="notify-overlay" id="notify-overlay"></div>
+  <aside class="notify-drawer" id="notify-drawer"><div id="notify-list"></div><button class="btn btn-ghost btn-sm mt-4" id="notify-close">Close</button></aside>
+
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+      <a href="customer.html" class="active">Overview</a>
+      <a href="../logistics/index.html">Book delivery</a>
+      <a href="../book-car.html">Rent a car</a>
+      <a href="../marketplace/index.html">Browse cars</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#recent">Recently viewed</a>
+    </aside>
+    <main class="dashboard-main" id="main">
+      <h1 class="dashboard-title">Welcome, <span id="user-name">Customer</span></h1>
+      <p class="text-muted mb-6">Manage bookings, deliveries, and saved vehicles.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Active bookings</div><div class="value">2</div></div>
+        <div class="stat-card"><div class="label">Deliveries in progress</div><div class="value" style="color:var(--gold-light)">1</div></div>
+        <div class="stat-card"><div class="label">Saved vehicles</div><div class="value" id="fav-count">0</div></div>
+        <div class="stat-card"><div class="label">Reviews given</div><div class="value">4</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="font-display mb-4">Recent activity</h3>
+          <p class="text-muted" style="font-size:0.9rem">🚗 Car hire — Toyota Camry · 24h · <span class="badge badge-on-trip">Confirmed</span></p>
+          <p class="text-muted mt-3" style="font-size:0.9rem">📦 Delivery — VI → Lekki · <span class="badge badge-picked-up">In transit</span></p>
+          <a href="../book-confirmation.html" class="btn btn-outline btn-sm mt-4">Track ride</a>
+        </div>
+        <div class="card" id="favorites">
+          <h3 class="font-display mb-4">Favorites</h3>
+          <div id="fav-list" class="text-muted" style="font-size:0.9rem">No favorites yet. <a href="../marketplace/index.html">Browse marketplace</a></div>
+        </div>
+      </div>
+      <div class="card mt-4" id="recent">
+        <h3 class="font-display mb-3">ID verification</h3>
+        <p class="text-muted mb-4" style="font-size:0.9rem">Upload government ID and driver's license for self-drive rentals.</p>
+        <input type="file" accept="image/*,.pdf" /> <input type="file" accept="image/*,.pdf" class="mt-3" />
+        <button class="btn btn-primary btn-sm mt-4">Submit for review</button>
+      </div>
+    </main>
+  </div>
+  <script src="../js/mane-data.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script>
+    var s = ManeApp.requireAuth(['customer']);
+    if (s) {
+      document.getElementById('user-name').textContent = s.name;
+      var favs = ManeApp.getFavorites();
+      document.getElementById('fav-count').textContent = favs.length;
+      if (favs.length) {
+        document.getElementById('fav-list').innerHTML = favs.map(function (id) {
+          var l = ManeData.getListing(id);
+          return l ? '<a href="../marketplace/listing.html?id=' + id + '">' + l.brand + ' ' + l.model + '</a>' : '';
+        }).join('<br>');
+      }
+    }
+  </script>
+</body>
+</html>

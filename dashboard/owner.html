@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Owner Dashboard | Mane Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="site-header"><div class="container site-header-inner">
+    <a class="brand" href="../index.html"><div class="brand-mark">M</div><div class="brand-text-wrap"><span class="brand-name">Owner Dashboard</span></div></a>
+    <button type="button" class="btn btn-ghost btn-sm" id="nav-logout-btn">Logout</button>
+  </div></header>
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <a href="owner.html" class="active">Fleet overview</a>
+      <a href="../register-car.html">Add vehicle (hire)</a>
+      <a href="../marketplace/sell.html">Sell a car</a>
+      <a href="../fleet-owner.html">Legacy fleet view</a>
+      <a href="#earnings">Earnings</a>
+    </aside>
+    <main class="dashboard-main">
+      <h1 class="dashboard-title">Your fleet & listings</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Vehicles on hire</div><div class="value">2</div></div>
+        <div class="stat-card"><div class="label">Marketplace listings</div><div class="value">1</div></div>
+        <div class="stat-card"><div class="label">Earnings (month)</div><div class="value" style="color:var(--red)">₦187k</div></div>
+        <div class="stat-card"><div class="label">Pending verification</div><div class="value">0</div></div>
+      </div>
+      <div class="card mb-4" style="padding:0;overflow:hidden"><div id="map" style="min-height:280px"></div></div>
+      <div class="card" id="earnings">
+        <h3 class="font-display mb-3">Hire + sale activity</h3>
+        <table><thead><tr><th>Asset</th><th>Type</th><th>Status</th><th>Earnings</th></tr></thead>
+        <tbody>
+          <tr><td>Camry ABC 123</td><td>Hire</td><td><span class="badge badge-available">Available</span></td><td>₦45,000</td></tr>
+          <tr><td>Prado LAG 456</td><td>Hire</td><td><span class="badge badge-on-trip">On trip</span></td><td>₦28,000</td></tr>
+          <tr><td>Accord 2021</td><td>Sale listing</td><td><span class="badge-verified">Verified</span></td><td>—</td></tr>
+        </tbody></table>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/mane-app.js"></script>
+  <script src="../js/maps.js"></script>
+  <script>
+    ManeApp.requireAuth(['owner']);
+    document.getElementById('nav-logout-btn')?.addEventListener('click', ManeApp.logout);
+    if (ManeMaps) { var c = ManeMaps.getCityCenter('lagos'); var m = ManeMaps.initMap('map', { center: [c.lat, c.lng], zoom: 13 }); ManeMaps.addMarker(m, c.lat, c.lng, { icon: 'car' }); }
+  </script>
+</body>
+</html>
